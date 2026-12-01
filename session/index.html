@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRPGセッション記録シート｜ライブデモ</title>
+<style>
+:root{--bg:#f4f1ea;--surface:#fffdf8;--text:#2b2620;--muted:#7a7264;--border:#ddd3c0;--accent:#8a5a2b;--accent2:#b98a4a;--on-accent:#fff8ee;--danger:#b03a2e;--chip:#e8dfcd}
+html[data-theme="dark"]{--bg:#171512;--surface:#221f1b;--text:#ece5d8;--muted:#a39a89;--border:#453e33;--accent:#d9a45c;--on-accent:#241a0d;--danger:#e07a6a;--chip:#38312a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:21px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.banner{border:1px dashed var(--accent2);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:13.5px;background:var(--surface)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button.danger{color:var(--danger)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+h2{font-size:16px;margin:4px 0 12px;border-left:4px solid var(--accent);padding-left:8px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 3px}
+input[type=text],input[type=date],select,textarea{width:100%;font:inherit;font-size:14px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+textarea{min-height:70px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0}
+.card .meta{font-size:12.5px;color:var(--muted)}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 10px;font-size:12px;margin:2px 4px 2px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1 1 auto}
+.star{color:var(--accent);letter-spacing:2px}
+.empty{color:var(--muted);font-size:13.5px}
+footer{color:var(--muted);font-size:12px;margin-top:16px}
+@media print{:root,html[data-theme="dark"]{--bg:#fff;--surface:#fff;--text:#000;--muted:#444;--border:#aaa;--chip:#eee;--accent:#333;--accent2:#888;--danger:#000}.toolbar,.noprint,.banner{display:none!important}body{background:#fff;color:#000}}
+</style>
+<style>
+/* lk-upgrade: 本編版への案内バー（印刷時は非表示） */
+.lk-upgrade-bar{background:#0F2A21;color:#F7F3E9;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:13px;line-height:1.5;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.lk-upgrade-bar .lk-upgrade-btn{background:#C6A15B;color:#0F2A21;text-decoration:none;font-weight:700;border-radius:999px;padding:3px 14px;white-space:nowrap}
+.lk-upgrade-bar .lk-upgrade-btn:hover{opacity:.85}
+.lk-upgrade-bar .lk-upgrade-close{background:transparent;border:none;color:#F7F3E9;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;opacity:.75;font-family:inherit}
+.lk-upgrade-bar .lk-upgrade-close:hover{opacity:1}
+@media print{.lk-upgrade-bar{display:none!important}}
+</style>
+<style>
+/* lk-demo-note: ライブデモ注記（デモコピー側だけの追加） */
+.lk-demo-note{background:#F7F3E9;color:#0F2A21;border-bottom:2px solid #C6A15B;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:12.5px;line-height:1.6;padding:7px 12px;text-align:center}
+.lk-demo-note a{color:#0F2A21;font-weight:700}
+@media print{.lk-demo-note{display:none!important}}
+</style>
+</head>
+<body>
+<div class="lk-demo-note">これはブラウザで触れるライブデモです。データはこのブラウザにだけ保存されます（ダウンロード版の無料版と中身は同じです）。 <a href="https://booth.pm/ja/items/9261722" target="_blank" rel="noopener">BOOTHで本編版／ダウンロード版を見る</a> ｜ <a href="../">デモ一覧へ</a></div>
+
+<div class="lk-upgrade-bar" id="lk-upgrade-bar">
+<span class="lk-upgrade-text">本編版（¥980）は3シート全部入り：キャンペーン管理（NPC・伏線）＋キャラクター成長記録＋JSON/CSV書き出し対応</span>
+<a class="lk-upgrade-btn" href="https://ai-kobo-shop.booth.pm/items/9261722" target="_blank" rel="noopener">本編版を見る</a>
+<button type="button" class="lk-upgrade-close" aria-label="この案内を閉じる" onclick="document.getElementById('lk-upgrade-bar').style.display='none'">×</button>
+</div>
+<div class="wrap">
+<h1>📖 TRPGセッション記録シート</h1>
+<p class="sub">「TRPGセッション記録・管理シートパック」の無料体験版です。セッション記録シートをそのままお使いいただけます（サンプルデータ入り）。</p>
+<div class="banner">🔓 <strong>本編版</strong>では、これに加えて「キャンペーン管理シート（セッション履歴・NPC管理・フラグ／伏線管理）」と「キャラクター成長記録シート」、データの書き出し／読み込み（バックアップ・端末間移動）が使えます。</div>
+<div class="toolbar">
+<button id="themeBtn" type="button">🌙 ダーク / ライト切替</button>
+<button id="printBtn" type="button" class="primary">🖨 印刷 / PDF出力</button>
+<button id="wipeBtn" type="button" class="danger">全データ削除</button>
+</div>
+<div class="panel">
+<h2>セッション記録シート</h2>
+<form id="sessionForm">
+<div class="grid3">
+<div><label>日付</label><input type="date" id="s-date"></div>
+<div><label>シナリオ名</label><input type="text" id="s-title" placeholder="例：霧の港町と消えた灯台守"></div>
+<div><label>システム</label><input type="text" id="s-system" placeholder="例：クトゥルフ神話TRPG"></div>
+</div>
+<div class="grid2">
+<div><label>GM / KP</label><input type="text" id="s-gm"></div>
+<div><label>使用ツール</label><input type="text" id="s-tool" placeholder="例：ココフォリア＋Discord"></div>
+</div>
+<div><label>参加者（PL／PC名）</label><input type="text" id="s-members"></div>
+<div><label>あらすじ</label><textarea id="s-summary"></textarea></div>
+<div><label>名場面・ハイライト</label><textarea id="s-highlight"></textarea></div>
+<div class="grid2">
+<div><label>入手アイテム・報酬</label><input type="text" id="s-loot"></div>
+<div><label>満足度（1〜5）</label>
+<select id="s-rating"><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3" selected>★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></div>
+</div>
+<div><label>次回へのメモ</label><textarea id="s-next"></textarea></div>
+<div class="row" style="margin-top:14px">
+<button type="submit" class="primary">この内容で記録する</button>
+<button type="button" id="s-cancelEdit" style="display:none">編集をやめる</button>
+</div>
+</form>
+<h2 style="margin-top:22px">記録一覧</h2>
+<div id="sessionList"></div>
+</div>
+<footer>TRPGセッション記録シート／ データはお使いのブラウザ（localStorage）に保存されます。管理をはじめとした一部工程にAIを使用しています。個人のTRPGプレイ記録用途に自由にお使いいただけます。</footer>
+</div>
+<script>
+(function(){
+"use strict";
+var KEY="demo_trpgSheetMini_v1";
+var state={sessions:[]};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function stars(n){var s="";for(var i=0;i<5;i++)s+=(i<n?"★":"☆");return s;}
+var $=function(id){return document.getElementById(id);};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function load(){
+try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);if(d&&d.sessions){state=d;return;}}}catch(e){}
+/* 初回はサンプルデータ入りで体験できるようにする */
+state.sessions=[{id:uid(),date:"2026-11-22",title:"霧の港町と消えた灯台守 第2話",system:"クトゥルフ神話TRPG",gm:"たかし",tool:"ココフォリア＋Discord",members:"私／探索者・佐藤健一、みく／記者・林美咲、けん／医師・高橋亮",summary:"灯台守の日記を解読し、儀式を止める方法が判明。満潮の夜に祭祀場へ潜入し、告白文を読み上げて儀式を中断させた。（これはサンプルデータです。編集・削除して自分の記録に使えます）",highlight:"医師の説得ロールがファンブル→逆に敵が動揺するというGMの粋な裁定で大盛り上がり。",loot:"報酬金3万円",rating:"4",next:"次回は第3章「山の研究所」。狂気の治療判定を忘れずに。"}];
+save();
+}
+var theme=localStorage.getItem("demo_trpgSheetMini_theme")||"light";
+document.documentElement.setAttribute("data-theme",theme);
+$("themeBtn").addEventListener("click",function(){theme=(theme==="dark")?"light":"dark";document.documentElement.setAttribute("data-theme",theme);localStorage.setItem("demo_trpgSheetMini_theme",theme);});
+$("printBtn").addEventListener("click",function(){window.print();});
+$("wipeBtn").addEventListener("click",function(){if(confirm("全データを削除しますか？")){state={sessions:[]};save();render();}});
+var editingId=null;
+function render(){
+var list=$("sessionList");
+if(!state.sessions.length){list.innerHTML='<p class="empty">まだ記録がありません。上のフォームから記録してみましょう。</p>';return;}
+list.innerHTML=state.sessions.map(function(s){
+return '<div class="card"><div class="row"><strong class="grow">'+esc(s.title||"（無題）")+'</strong><span class="star">'+stars(+s.rating||0)+'</span></div>'
++'<div class="meta">'+esc(s.date||"日付未設定")+'｜'+esc(s.system||"")+(s.gm?'｜GM: '+esc(s.gm):"")+(s.tool?'｜'+esc(s.tool):"")+'</div>'
++(s.members?'<div><span class="chip">'+esc(s.members)+'</span></div>':"")
++(s.summary?'<div><strong>あらすじ：</strong>'+esc(s.summary)+'</div>':"")
++(s.highlight?'<div><strong>名場面：</strong>'+esc(s.highlight)+'</div>':"")
++(s.loot?'<div><strong>入手：</strong>'+esc(s.loot)+'</div>':"")
++(s.next?'<div><strong>次回メモ：</strong>'+esc(s.next)+'</div>':"")
++'<div class="row noprint" style="margin-top:8px"><button type="button" data-edit="'+s.id+'">編集</button><button type="button" class="danger" data-del="'+s.id+'">削除</button></div></div>';
+}).join("");
+list.querySelectorAll("[data-edit]").forEach(function(b){b.addEventListener("click",function(){
+var s=state.sessions.find(function(x){return x.id===b.getAttribute("data-edit");});if(!s)return;
+editingId=s.id;
+$("s-date").value=s.date||"";$("s-title").value=s.title||"";$("s-system").value=s.system||"";$("s-gm").value=s.gm||"";$("s-tool").value=s.tool||"";$("s-members").value=s.members||"";$("s-summary").value=s.summary||"";$("s-highlight").value=s.highlight||"";$("s-loot").value=s.loot||"";$("s-rating").value=s.rating||"3";$("s-next").value=s.next||"";
+$("s-cancelEdit").style.display="";window.scrollTo({top:0,behavior:"smooth"});
+});});
+list.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){
+if(confirm("この記録を削除しますか？")){state.sessions=state.sessions.filter(function(s){return s.id!==b.getAttribute("data-del");});save();render();}
+});});
+}
+$("s-cancelEdit").addEventListener("click",function(){editingId=null;$("sessionForm").reset();$("s-cancelEdit").style.display="none";});
+$("sessionForm").addEventListener("submit",function(ev){
+ev.preventDefault();
+var rec={id:editingId||uid(),date:$("s-date").value,title:$("s-title").value.trim(),system:$("s-system").value.trim(),gm:$("s-gm").value.trim(),tool:$("s-tool").value.trim(),members:$("s-members").value.trim(),summary:$("s-summary").value.trim(),highlight:$("s-highlight").value.trim(),loot:$("s-loot").value.trim(),rating:$("s-rating").value,next:$("s-next").value.trim()};
+if(!rec.title&&!rec.summary){alert("シナリオ名かあらすじのどちらかは入力してください。");return;}
+if(editingId){state.sessions=state.sessions.map(function(s){return s.id===editingId?rec:s;});}else{state.sessions.unshift(rec);}
+editingId=null;$("sessionForm").reset();$("s-cancelEdit").style.display="none";save();render();
+});
+load();render();
+})();
+</script>
+</body>
+</html>
