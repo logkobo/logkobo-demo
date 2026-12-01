@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRPGセッション準備チェックリスト｜ライブデモ</title>
+<style>
+:root{
+  --bg:#F7F3E9; --surface:#FFFDF6; --surface2:#EFE8D5; --text:#1E2A24; --muted:#6E7263;
+  --border:#D8CFB4; --accent:#0F2A21; --accent2:#C6A15B; --on-accent:#F7F3E9;
+  --danger:#B03A2E; --ok:#1C6B4A; --chip:#EFE6CC;
+}
+html[data-theme="dark"]{
+  --bg:#0E1B15; --surface:#17281F; --surface2:#1E3329; --text:#EDE7D6; --muted:#A9AC9C;
+  --border:#3A4A3C; --accent:#C6A15B; --accent2:#C6A15B; --on-accent:#14231B;
+  --danger:#E07A6A; --ok:#7FC48D; --chip:#26392D;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 40px}
+header{padding:20px 0 4px}
+h1{font-size:22px;margin:0 0 4px;color:var(--accent)}
+html[data-theme="dark"] h1{color:var(--text)}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+button{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--accent2)}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+html[data-theme="dark"] button.primary{background:var(--accent2);color:#14231B;border-color:var(--accent2)}
+button.danger{color:var(--danger)}
+button.small{font-size:12.5px;padding:4px 10px}
+.meta{display:grid;grid-template-columns:2fr 1fr;gap:0 16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+@media(max-width:640px){.meta{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--muted);margin:6px 0 3px}
+input[type=text],input[type=date],select{width:100%;font:inherit;font-size:14px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.progressBox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.progressHead{display:flex;justify-content:space-between;align-items:baseline}
+.progressHead .pct{font-size:22px;font-weight:700;color:var(--accent)}
+html[data-theme="dark"] .progressHead .pct{color:var(--accent2)}
+.progressTrack{height:12px;background:var(--surface2);border-radius:999px;overflow:hidden;margin-top:8px}
+#progressBar{height:100%;width:0%;background:var(--accent2);transition:width .25s}
+.progressNote{font-size:12.5px;color:var(--muted);margin-top:6px}
+section.group{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.groupHead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--accent2);padding-bottom:6px;margin-bottom:8px}
+.groupHead h2{font-size:16px;margin:0}
+.groupCount{font-size:12.5px;color:var(--muted);white-space:nowrap}
+ul.items{list-style:none;margin:0;padding:0}
+li.item{display:flex;align-items:flex-start;gap:10px;padding:8px 4px;border-bottom:1px dashed var(--border)}
+li.item:last-child{border-bottom:none}
+li.item input[type=checkbox]{width:19px;height:19px;margin-top:3px;accent-color:var(--accent);flex:none;cursor:pointer}
+html[data-theme="dark"] li.item input[type=checkbox]{accent-color:var(--accent2)}
+.item-text{flex:1;font-size:14.5px;cursor:pointer}
+li.item.done .item-text{color:var(--muted);text-decoration:line-through}
+.item-edit-input{flex:1}
+.item .small{flex:none}
+.addBox{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:12px 0}
+.addRow{display:grid;grid-template-columns:1fr 200px auto;gap:8px;align-items:end}
+.addRow2{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:10px}
+@media(max-width:640px){.addRow,.addRow2{grid-template-columns:1fr}}
+footer{color:var(--muted);font-size:12px;margin-top:16px}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface2:#eee;--text:#000;--muted:#444;--border:#aaa;--accent:#000;--accent2:#666;--chip:#eee}
+  .toolbar,.noprint,.addBox{display:none!important}
+  body{background:#fff;color:#000}
+  li.item .small{display:none!important}
+  .progressTrack{border:1px solid #999}
+  #progressBar{background:#999!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style>
+/* lk-upgrade: ろぐ工房のシートへの案内バー（印刷時は非表示） */
+.lk-upgrade-bar{background:#0F2A21;color:#F7F3E9;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:13px;line-height:1.5;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.lk-upgrade-bar .lk-upgrade-btn{background:#C6A15B;color:#0F2A21;text-decoration:none;font-weight:700;border-radius:999px;padding:3px 14px;white-space:nowrap}
+.lk-upgrade-bar .lk-upgrade-btn:hover{opacity:.85}
+.lk-upgrade-bar .lk-upgrade-close{background:transparent;border:none;color:#F7F3E9;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;opacity:.75;font-family:inherit}
+.lk-upgrade-bar .lk-upgrade-close:hover{opacity:1}
+@media print{.lk-upgrade-bar{display:none!important}}
+</style>
+<style>
+/* lk-demo-note: ライブデモ注記（デモコピー側だけの追加） */
+.lk-demo-note{background:#F7F3E9;color:#0F2A21;border-bottom:2px solid #C6A15B;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:12.5px;line-height:1.6;padding:7px 12px;text-align:center}
+.lk-demo-note a{color:#0F2A21;font-weight:700}
+@media print{.lk-demo-note{display:none!important}}
+</style>
+</head>
+<body>
+<div class="lk-demo-note">これはブラウザで触れるライブデモです。データはこのブラウザにだけ保存されます（ダウンロード版の無料版と中身は同じです）。 <a href="https://ai-kobo-shop.booth.pm/" target="_blank" rel="noopener">BOOTHで本編版／ダウンロード版を見る</a> ｜ <a href="../">デモ一覧へ</a></div>
+
+<div class="lk-upgrade-bar" id="lk-upgrade-bar">
+<span class="lk-upgrade-text">セッションの記録・キャンペーン管理・シナリオ通過記録は、ろぐ工房のシートで。当日の記録まで、ひとつの流れで残せます。</span>
+<a class="lk-upgrade-btn" href="https://ai-kobo-shop.booth.pm/" target="_blank" rel="noopener">ろぐ工房のシートを見る</a>
+<button type="button" class="lk-upgrade-close" aria-label="この案内を閉じる" onclick="document.getElementById('lk-upgrade-bar').style.display='none'">×</button>
+</div>
+<div class="wrap">
+<header>
+<h1>✅ TRPGセッション準備チェックリスト</h1>
+<p class="sub">GM／KP向け。セッション前日に開いて、上から順にチェックするだけ。項目は自由に追加・編集・削除でき、内容はブラウザに自動保存されます。</p>
+</header>
+
+<div class="toolbar noprint">
+<button id="themeBtn" type="button">🌙 ダーク / ライト切替</button>
+<button id="printBtn" type="button" class="primary">🖨 印刷 / PDF出力</button>
+<button id="uncheckAllBtn" type="button">↩ 全チェックを外す（次回準備用）</button>
+<button id="resetBtn" type="button" class="danger">初期リストに戻す</button>
+</div>
+
+<div class="meta">
+<div>
+<label for="metaTitle">セッション名（シナリオ名・キャンペーン名）</label>
+<input type="text" id="metaTitle" placeholder="例：霧の港町と消えた灯台守 第3話">
+</div>
+<div>
+<label for="metaDate">開催日</label>
+<input type="date" id="metaDate">
+</div>
+</div>
+
+<div class="progressBox">
+<div class="progressHead"><span>準備の進み具合</span><span class="pct" id="progressText">0%</span></div>
+<div class="progressTrack"><div id="progressBar"></div></div>
+<div class="progressNote" id="progressNote"></div>
+</div>
+
+<div id="groups"></div>
+
+<div class="addBox noprint">
+<label for="newItemText">チェック項目を追加</label>
+<div class="addRow">
+<input type="text" id="newItemText" placeholder="例：NPCの立ち絵を用意した">
+<div>
+<label for="newItemGroup" style="margin-top:0">追加先のグループ</label>
+<select id="newItemGroup"></select>
+</div>
+<button id="addItemBtn" type="button" class="primary">＋ 追加する</button>
+</div>
+<div class="addRow2">
+<div>
+<label for="newGroupName">新しいグループを作る</label>
+<input type="text" id="newGroupName" placeholder="例：配信まわり">
+</div>
+<button id="addGroupBtn" type="button">＋ グループ追加</button>
+</div>
+</div>
+
+<footer>
+ろぐ工房「TRPGセッション準備チェックリスト」（無料）。データはこのブラウザの localStorage に保存されます。端末やブラウザを変えると引き継がれないのでご注意ください。<br>
+セッション後の記録には：<a href="https://ai-kobo-shop.booth.pm/" target="_blank" rel="noopener">ろぐ工房の記録・管理シート</a>（セッション記録／キャンペーン管理／シナリオ通過記録）
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var KEY = "demo_logkobo.sessionPrep.v1";
+var seq = 1;
+function nid(){ return "i" + (Date.now().toString(36)) + (seq++); }
+function mk(text){ return {id:nid(), text:text, done:false}; }
+function defaultState(){
+  return {
+    meta:{title:"", date:""},
+    groups:[
+      {name:"シナリオと進行", items:[
+        mk("シナリオを最後まで読み直した"),
+        mk("分岐・エンディング条件を確認した"),
+        mk("判定箇所と難易度の目安に目を通した"),
+        mk("NPCのセリフ・口調のメモを用意した")
+      ]},
+      {name:"資料と配布物", items:[
+        mk("ハンドアウト（HO）を人数分用意した"),
+        mk("配布資料・手がかり文書を印刷／PDF化した"),
+        mk("NPC早見表（能力値・口調・知っていること）を用意した"),
+        mk("マップ・フロア図を用意した")
+      ]},
+      {name:"ココフォリアと機材", items:[
+        mk("ココフォリアの部屋を作成した"),
+        mk("シーン画像とBGMを配置した"),
+        mk("NPC駒・探索者駒を配置した"),
+        mk("チャットパレット・判定コマンドを登録した"),
+        mk("マイクとヘッドホンの動作を確認した")
+      ]},
+      {name:"BGMと演出", items:[
+        mk("BGMプレイリストを用意した（場面ごとの切替先もメモ）"),
+        mk("導入で流す曲を決めた")
+      ]},
+      {name:"連絡と当日運営", items:[
+        mk("参加者にリマインド連絡を送った（開始時刻・所要時間）"),
+        mk("集合場所（Discordサーバー等）を案内した"),
+        mk("休憩のタイミングと終了予定時刻を決めた"),
+        mk("セッション記録シートを開いておいた")
+      ]}
+    ]
+  };
+}
+var state;
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(raw){ state = JSON.parse(raw); if(state && state.groups) return; }
+  }catch(e){}
+  state = defaultState();
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+var groupsEl = document.getElementById("groups");
+var groupSelect = document.getElementById("newItemGroup");
+
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+function render(){
+  groupsEl.innerHTML = "";
+  var total = 0, done = 0;
+  state.groups.forEach(function(g, gi){
+    var gd = g.items.filter(function(i){ return i.done; }).length;
+    total += g.items.length; done += gd;
+    var sec = document.createElement("section");
+    sec.className = "group";
+    var head = document.createElement("div");
+    head.className = "groupHead";
+    head.innerHTML = "<h2>" + esc(g.name) + "</h2><span class=\"groupCount\">" + gd + " / " + g.items.length + "</span>";
+    sec.appendChild(head);
+    var ul = document.createElement("ul");
+    ul.className = "items";
+    g.items.forEach(function(item){
+      var li = document.createElement("li");
+      li.className = "item" + (item.done ? " done" : "");
+      li.dataset.id = item.id;
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.className = "item-check"; cb.checked = !!item.done;
+      cb.setAttribute("aria-label", item.text);
+      cb.addEventListener("change", function(){ item.done = cb.checked; save(); render(); });
+      var span = document.createElement("span");
+      span.className = "item-text"; span.textContent = item.text;
+      span.title = "クリックで編集";
+      span.addEventListener("click", function(){ startEdit(li, item, span); });
+      var eb = document.createElement("button");
+      eb.type = "button"; eb.className = "small item-edit"; eb.textContent = "編集";
+      eb.addEventListener("click", function(){ startEdit(li, item, span); });
+      var db = document.createElement("button");
+      db.type = "button"; db.className = "small danger item-del"; db.textContent = "削除";
+      db.addEventListener("click", function(){
+        g.items = g.items.filter(function(x){ return x.id !== item.id; });
+        save(); render();
+      });
+      li.appendChild(cb); li.appendChild(span); li.appendChild(eb); li.appendChild(db);
+      ul.appendChild(li);
+    });
+    sec.appendChild(ul);
+    groupsEl.appendChild(sec);
+  });
+  var pct = total ? Math.round(done / total * 100) : 0;
+  document.getElementById("progressBar").style.width = pct + "%";
+  document.getElementById("progressText").textContent = pct + "%";
+  document.getElementById("progressNote").textContent =
+    total ? ("全" + total + "項目中 " + done + " 項目が完了" + (pct === 100 ? "。準備完了です。良いセッションを。" : "。残り " + (total - done) + " 項目。")) : "項目がありません。下のフォームから追加してください。";
+  groupSelect.innerHTML = "";
+  state.groups.forEach(function(g, gi){
+    var opt = document.createElement("option");
+    opt.value = gi; opt.textContent = g.name;
+    groupSelect.appendChild(opt);
+  });
+}
+
+function startEdit(li, item, span){
+  if(li.querySelector(".item-edit-input")) return;
+  var input = document.createElement("input");
+  input.type = "text"; input.className = "item-edit-input"; input.value = item.text;
+  span.replaceWith(input);
+  input.focus(); input.select();
+  var commit = function(){
+    var v = input.value.trim();
+    if(v) item.text = v;
+    save(); render();
+  };
+  input.addEventListener("blur", commit);
+  input.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){ e.preventDefault(); input.blur(); }
+    if(e.key === "Escape"){ input.value = item.text; input.blur(); }
+  });
+}
+
+document.getElementById("addItemBtn").addEventListener("click", function(){
+  var t = document.getElementById("newItemText").value.trim();
+  if(!t) return;
+  var gi = parseInt(groupSelect.value, 10) || 0;
+  state.groups[gi].items.push(mk(t));
+  document.getElementById("newItemText").value = "";
+  save(); render();
+});
+document.getElementById("newItemText").addEventListener("keydown", function(e){
+  if(e.key === "Enter"){ e.preventDefault(); document.getElementById("addItemBtn").click(); }
+});
+document.getElementById("addGroupBtn").addEventListener("click", function(){
+  var n = document.getElementById("newGroupName").value.trim();
+  if(!n) return;
+  state.groups.push({name:n, items:[]});
+  document.getElementById("newGroupName").value = "";
+  save(); render();
+});
+document.getElementById("uncheckAllBtn").addEventListener("click", function(){
+  state.groups.forEach(function(g){ g.items.forEach(function(i){ i.done = false; }); });
+  save(); render();
+});
+document.getElementById("resetBtn").addEventListener("click", function(){
+  if(!window.confirm("項目とチェック状態を初期リストに戻します。よろしいですか？（セッション名・開催日は残ります）")) return;
+  var meta = state.meta;
+  state = defaultState();
+  state.meta = meta;
+  save(); render();
+});
+document.getElementById("printBtn").addEventListener("click", function(){ window.print(); });
+
+var metaTitle = document.getElementById("metaTitle");
+var metaDate = document.getElementById("metaDate");
+metaTitle.addEventListener("input", function(){ state.meta.title = metaTitle.value; save(); });
+metaDate.addEventListener("change", function(){ state.meta.date = metaDate.value; save(); });
+
+var themeBtn = document.getElementById("themeBtn");
+function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); try{ localStorage.setItem(KEY + ".theme", t); }catch(e){} }
+themeBtn.addEventListener("click", function(){
+  var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(cur);
+});
+try{
+  var savedTheme = localStorage.getItem(KEY + ".theme");
+  if(savedTheme) applyTheme(savedTheme);
+}catch(e){}
+
+load();
+metaTitle.value = state.meta.title || "";
+metaDate.value = state.meta.date || "";
+render();
+})();
+</script>
+</body>
+</html>
