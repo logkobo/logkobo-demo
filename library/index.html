@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRPGシナリオ通過記録＆ライブラリシート【無料お試し版】｜ライブデモ</title>
+<style>
+:root{
+  --bg:#f4f1ea; --surface:#fffdf8; --surface2:#efe9dd; --text:#2b2620; --muted:#7a7264;
+  --border:#ddd3c0; --accent:#8a5a2b; --accent2:#b98a4a; --on-accent:#fff8ee;
+  --danger:#b03a2e; --ok:#3d7a4a; --chip:#e8dfcd; --warn:#a3540f;
+}
+html[data-theme="dark"]{
+  --bg:#171512; --surface:#221f1b; --surface2:#2b2721; --text:#ece5d8; --muted:#a39a89;
+  --border:#453e33; --accent:#d9a45c; --accent2:#b98a4a; --on-accent:#241a0d;
+  --danger:#e07a6a; --ok:#7fc48d; --chip:#38312a; --warn:#e8a35c;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{padding:20px 16px 8px;max-width:1080px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+button{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--accent2)}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button.danger{color:var(--danger)}
+button.small{font-size:12.5px;padding:4px 10px}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:0 16px}
+nav.tabs button{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:none;padding:9px 16px}
+nav.tabs button.active{background:var(--surface);color:var(--accent);font-weight:700;border-color:var(--accent2)}
+main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+section.panel{background:var(--surface);border:1px solid var(--border);border-radius:0 12px 12px 12px;padding:18px;display:none}
+section.panel.active{display:block}
+h2{font-size:17px;margin:4px 0 12px;border-left:4px solid var(--accent);padding-left:8px}
+h3{font-size:15px;margin:18px 0 8px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 3px}
+label.check{display:flex;align-items:center;gap:6px;color:var(--text);font-size:13.5px;margin:10px 0}
+input[type=text],input[type=date],input[type=url],select,textarea{width:100%;font:inherit;font-size:14px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+input[type=checkbox]{width:auto}
+textarea{min-height:64px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+.card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.card .meta{font-size:12.5px;color:var(--muted)}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 10px;font-size:12px;margin:2px 4px 2px 0}
+.chip.status-done{background:var(--ok);color:#fff}
+.chip.status-want{background:var(--accent2);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}
+.grow{flex:1 1 auto}
+.note{font-size:12.5px;color:var(--muted)}
+.empty{color:var(--muted);font-size:13.5px;padding:10px 0}
+.star{color:var(--accent);letter-spacing:2px}
+.spoiler-box{border:1px dashed var(--warn);border-radius:8px;padding:8px 10px;margin:6px 0;background:var(--surface2)}
+.spoiler-box .spoiler-label{color:var(--warn);font-size:12.5px;font-weight:700}
+.spoiler-print-note{display:none}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.stat{border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center;background:var(--surface2)}
+.stat .num{font-size:26px;font-weight:700;color:var(--accent)}
+.stat .cap{font-size:12.5px;color:var(--muted)}
+.filters{border:1px solid var(--border);border-radius:10px;padding:6px 14px 14px;margin:14px 0;background:var(--surface2)}
+footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+@media print{
+  :root,html[data-theme="dark"]{--bg:#fff;--surface:#fff;--surface2:#f2f2f2;--text:#000;--muted:#444;--border:#aaa;--chip:#eee;--accent:#333;--accent2:#888;--danger:#000;--ok:#000;--warn:#000}
+  .toolbar,nav.tabs,.noprint,.filters{display:none!important}
+  section.panel{display:block!important;border:none;padding:6px 0}
+  body{background:#fff;color:#000}
+  body.hide-spoilers .spoiler-content{display:none!important}
+  body.hide-spoilers .spoiler-print-note{display:inline!important}
+  .chip.status-done,.chip.status-want{background:#eee;color:#000}
+}
+</style>
+<style>
+/* lk-upgrade: 本編版への案内バー（印刷時は非表示） */
+.lk-upgrade-bar{background:#0F2A21;color:#F7F3E9;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:13px;line-height:1.5;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.lk-upgrade-bar .lk-upgrade-btn{background:#C6A15B;color:#0F2A21;text-decoration:none;font-weight:700;border-radius:999px;padding:3px 14px;white-space:nowrap}
+.lk-upgrade-bar .lk-upgrade-btn:hover{opacity:.85}
+.lk-upgrade-bar .lk-upgrade-close{background:transparent;border:none;color:#F7F3E9;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;opacity:.75;font-family:inherit}
+.lk-upgrade-bar .lk-upgrade-close:hover{opacity:1}
+@media print{.lk-upgrade-bar{display:none!important}}
+</style>
+<style>
+/* lk-demo-note: ライブデモ注記（デモコピー側だけの追加） */
+.lk-demo-note{background:#F7F3E9;color:#0F2A21;border-bottom:2px solid #C6A15B;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:12.5px;line-height:1.6;padding:7px 12px;text-align:center}
+.lk-demo-note a{color:#0F2A21;font-weight:700}
+@media print{.lk-demo-note{display:none!important}}
+</style>
+</head>
+<body>
+<div class="lk-demo-note">これはブラウザで触れるライブデモです。データはこのブラウザにだけ保存されます（ダウンロード版の無料版と中身は同じです）。 <a href="https://ai-kobo-shop.booth.pm/items/9262575" target="_blank" rel="noopener">BOOTHで本編版／ダウンロード版を見る</a> ｜ <a href="../">デモ一覧へ</a></div>
+
+<div class="lk-upgrade-bar" id="lk-upgrade-bar">
+<span class="lk-upgrade-text">本編版（¥500）は登録無制限＋JSON/CSV書き出し・読み込み対応（お試し版は10件まで）</span>
+<a class="lk-upgrade-btn" href="https://ai-kobo-shop.booth.pm/items/9262575" target="_blank" rel="noopener">本編版を見る</a>
+<button type="button" class="lk-upgrade-close" aria-label="この案内を閉じる" onclick="document.getElementById('lk-upgrade-bar').style.display='none'">×</button>
+</div>
+<header>
+  <h1>📚 TRPGシナリオ通過記録＆ライブラリシート【無料お試し版】</h1>
+  <p class="sub">無料お試し版です。遊んだシナリオの「通過記録」と「遊びたいリスト」をシナリオ単位で管理できます（登録は10件まで）。ネタバレ感想の伏せ表示と、公開用一覧の自動作成は本編版と同じ仕様です。本編版では件数無制限に加え、JSON／CSVでの書き出し・読み込みが使えます。</p>
+  <div class="toolbar">
+    <button id="themeBtn" type="button">🌙 ダーク / ライト切替</button>
+    <button id="printBtn" type="button" class="primary">🖨 印刷 / PDF出力</button>
+    <button id="sampleBtn" type="button">サンプルデータを入れる</button>
+    <button id="wipeBtn" type="button" class="danger">全データ削除</button>
+    <label class="check" style="margin:0"><input type="checkbox" id="hideSpoilerPrint" checked> 印刷時にネタバレを隠す</label>
+  </div>
+</header>
+<nav class="tabs">
+  <button type="button" data-tab="library" class="active">① シナリオライブラリ</button>
+  <button type="button" data-tab="summary">② 集計・公開用一覧</button>
+</nav>
+<main>
+<!-- ============ ① ライブラリ ============ -->
+<section class="panel active" id="panel-library">
+  <h2>シナリオを登録する</h2>
+  <form id="scForm">
+    <div class="grid2">
+      <div><label>シナリオ名 *</label><input type="text" id="f-title" placeholder="例：霧の港町と消えた灯台守"></div>
+      <div><label>システム</label>
+        <input type="text" id="f-system" list="systemList" placeholder="例：クトゥルフ神話TRPG">
+        <datalist id="systemList">
+          <option value="クトゥルフ神話TRPG"></option>
+          <option value="新クトゥルフ神話TRPG"></option>
+          <option value="エモクロアTRPG"></option>
+          <option value="シノビガミ"></option>
+          <option value="インセイン"></option>
+          <option value="マギカロギア"></option>
+          <option value="ソード・ワールド2.5"></option>
+          <option value="ダンジョンズ＆ドラゴンズ"></option>
+          <option value="パラノイア"></option>
+          <option value="その他"></option>
+        </datalist>
+      </div>
+    </div>
+    <div class="grid3">
+      <div><label>作者・出典</label><input type="text" id="f-author" placeholder="例：○○堂"></div>
+      <div><label>対応人数</label><input type="text" id="f-players" placeholder="例：3〜4人／タイマン／KPレス"></div>
+      <div><label>想定プレイ時間</label><input type="text" id="f-time" placeholder="例：4時間／ボイセ2夜"></div>
+    </div>
+    <div class="grid3">
+      <div><label>ステータス</label>
+        <select id="f-status">
+          <option value="want">🎯 遊びたい</option>
+          <option value="scheduled">📅 日程調整中</option>
+          <option value="done">✅ 通過済み</option>
+          <option value="watched">👀 視聴・読了済み</option>
+        </select></div>
+      <div><label>HO（ハンドアウト）</label>
+        <select id="f-ho"><option value="">未設定</option><option>HOなし</option><option>HOあり（公開）</option><option>秘匿HOあり</option></select></div>
+      <div><label>通過日（通過・視聴した日）</label><input type="date" id="f-date"></div>
+    </div>
+    <div class="grid3">
+      <div><label>KP / GM</label><input type="text" id="f-kp" placeholder="例：たかし"></div>
+      <div><label>同卓者</label><input type="text" id="f-members" placeholder="例：みく、けん"></div>
+      <div><label>使用キャラクター</label><input type="text" id="f-character" placeholder="例：探索者・佐藤健一"></div>
+    </div>
+    <div class="grid2">
+      <div><label>エンド種別</label><input type="text" id="f-ending" placeholder="例：全生還／1名ロスト／エンドA"></div>
+      <div><label>評価（1〜5）</label>
+        <select id="f-rating"><option value="0">未評価</option><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></div>
+    </div>
+    <div><label>感想・あらすじメモ</label><textarea id="f-impression" placeholder="遊んでみた感想、どんなシナリオかのメモなど"></textarea>
+    <label class="check"><input type="checkbox" id="f-impression-spoiler"> この感想はネタバレを含む（一覧では伏せて表示します）</label></div>
+    <div><label>自分用メモ（再戦可否、続編情報、回す予定など）</label><textarea id="f-memo" style="min-height:52px"></textarea>
+    <label class="check"><input type="checkbox" id="f-memo-spoiler"> このメモはネタバレを含む（一覧では伏せて表示します）</label></div>
+    <div class="row" style="margin-top:14px">
+      <button type="submit" class="primary">この内容で登録する</button>
+      <button type="button" id="f-cancelEdit" class="noprint" style="display:none">編集をやめる</button>
+    </div>
+  </form>
+
+  <div class="filters noprint">
+    <div class="grid4">
+      <div><label>キーワード検索</label><input type="text" id="q-text" placeholder="シナリオ名・作者・同卓者など"></div>
+      <div><label>システムで絞り込み</label><select id="q-system"><option value="">すべて</option></select></div>
+      <div><label>ステータスで絞り込み</label>
+        <select id="q-status"><option value="">すべて</option><option value="want">🎯 遊びたい</option><option value="scheduled">📅 日程調整中</option><option value="done">✅ 通過済み</option><option value="watched">👀 視聴・読了済み</option></select></div>
+      <div><label>並び順</label>
+        <select id="q-sort"><option value="new">登録が新しい順</option><option value="date">通過日が新しい順</option><option value="rating">評価が高い順</option><option value="title">タイトル順</option></select></div>
+    </div>
+  </div>
+  <h3>ライブラリ一覧 <span class="note" id="countLabel"></span></h3>
+  <div id="scList"></div>
+</section>
+
+<!-- ============ ② 集計・公開用一覧 ============ -->
+<section class="panel" id="panel-summary">
+  <h2>集計</h2>
+  <div class="statgrid" id="statGrid"></div>
+  <h3>システム別</h3>
+  <div id="systemStats"></div>
+  <h2 style="margin-top:22px">公開用一覧（通過・視聴済み）</h2>
+  <p class="note">感想やメモは含まれません。SNSでの通過記録の公開や、印刷しての保管にそのまま使えます。通過日が未設定のものは末尾に並びます。</p>
+  <div id="publicList"></div>
+</section>
+</main>
+<footer>
+  TRPGシナリオ通過記録＆ライブラリシート【無料お試し版】／ 登録は10件まで。本編版では無制限＋JSON／CSV書き出し・読み込み対応。 データはお使いのブラウザ（localStorage）に保存されます。ブラウザを変えるとデータは引き継がれないため、定期的に「データを書き出す」でバックアップしてください。<br>
+  管理をはじめとした一部工程にAIを使用しています。個人のTRPGプレイ記録用途に自由にお使いいただけます。
+</footer>
+<script>
+(function(){
+"use strict";
+var KEY="demo_trpgScenarioLibraryFree_v1";
+var FREE_LIMIT=10;
+var STATUS={want:"🎯 遊びたい",scheduled:"📅 日程調整中",done:"✅ 通過済み",watched:"👀 視聴・読了済み"};
+var state={scenarios:[]};
+function cleanRec(r){
+  r=(r&&typeof r==="object")?r:{};
+  return {id:String(r.id||uid()),title:String(r.title||""),system:String(r.system||""),author:String(r.author||""),
+    players:String(r.players||""),time:String(r.time||""),status:STATUS[r.status]?r.status:"want",ho:String(r.ho||""),
+    date:String(r.date||""),kp:String(r.kp||""),members:String(r.members||""),character:String(r.character||""),
+    ending:String(r.ending||""),rating:(+r.rating>=0&&+r.rating<=5)?String(+r.rating||0):"0",
+    impression:String(r.impression||""),impressionSpoiler:!!r.impressionSpoiler,
+    memo:String(r.memo||""),memoSpoiler:!!r.memoSpoiler,createdAt:+r.createdAt||0};
+}
+function normalize(d){
+  var base={scenarios:[]};
+  if(!d||typeof d!=="object")return base;
+  if(Array.isArray(d.scenarios))base.scenarios=d.scenarios.map(cleanRec);
+  return base;
+}
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){state=normalize(JSON.parse(raw));}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("保存できませんでした（ブラウザの容量制限の可能性）");}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function stars(n){var s="";for(var i=0;i<5;i++)s+=(i<n?"★":"☆");return s;}
+var $=function(id){return document.getElementById(id);};
+
+/* theme */
+var theme=localStorage.getItem("demo_trpgScenarioLibraryFree_theme")||"light";
+document.documentElement.setAttribute("data-theme",theme);
+$("themeBtn").addEventListener("click",function(){
+  theme=(theme==="dark")?"light":"dark";
+  document.documentElement.setAttribute("data-theme",theme);
+  localStorage.setItem("demo_trpgScenarioLibraryFree_theme",theme);
+});
+
+/* print spoiler toggle */
+function applyPrintMode(){document.body.classList.toggle("hide-spoilers",$("hideSpoilerPrint").checked);}
+$("hideSpoilerPrint").addEventListener("change",applyPrintMode);
+
+/* tabs */
+var tabBtns=document.querySelectorAll("nav.tabs button");
+tabBtns.forEach(function(b){b.addEventListener("click",function(){
+  tabBtns.forEach(function(x){x.classList.remove("active");});
+  b.classList.add("active");
+  document.querySelectorAll("section.panel").forEach(function(p){p.classList.remove("active");});
+  $("panel-"+b.getAttribute("data-tab")).classList.add("active");
+});});
+
+/* spoiler reveal state (session only) */
+var revealed={};
+
+/* filters */
+var filters={text:"",system:"",status:"",sort:"new"};
+["q-text","q-system","q-status","q-sort"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    filters={text:$("q-text").value.trim(),system:$("q-system").value,status:$("q-status").value,sort:$("q-sort").value};
+    renderList();
+  });
+});
+function refreshSystemFilter(){
+  var sel=$("q-system"),cur=sel.value,systems={};
+  state.scenarios.forEach(function(s){if(s.system)systems[s.system]=1;});
+  sel.innerHTML='<option value="">すべて</option>'+Object.keys(systems).sort().map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join("");
+  sel.value=systems[cur]?cur:"";
+  filters.system=sel.value;
+}
+function filtered(){
+  var list=state.scenarios.filter(function(s){
+    if(filters.system&&s.system!==filters.system)return false;
+    if(filters.status&&s.status!==filters.status)return false;
+    if(filters.text){
+      var hay=(s.title+" "+s.system+" "+s.author+" "+s.kp+" "+s.members+" "+s.character).toLowerCase();
+      if(hay.indexOf(filters.text.toLowerCase())<0)return false;
+    }
+    return true;
+  });
+  if(filters.sort==="date")list.sort(function(a,b){return (b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:(b.createdAt-a.createdAt);});
+  else if(filters.sort==="rating")list.sort(function(a,b){return (+b.rating)-(+a.rating)||(b.createdAt-a.createdAt);});
+  else if(filters.sort==="title")list.sort(function(a,b){return a.title<b.title?-1:a.title>b.title?1:0;});
+  else list.sort(function(a,b){return b.createdAt-a.createdAt;});
+  return list;
+}
+function spoilerHtml(text,isSpoiler,id,field){
+  if(!text)return "";
+  if(!isSpoiler)return '<span class="spoiler-content">'+esc(text)+'</span>';
+  var key=id+":"+field;
+  if(revealed[key])return '<span class="spoiler-content">'+esc(text)+'</span><span class="spoiler-print-note">（ネタバレのため印刷では非表示）</span>';
+  return '<span class="spoiler-box"><span class="spoiler-label">⚠ ネタバレを含む内容です</span> <button type="button" class="small noprint" data-reveal="'+esc(key)+'">表示する</button><span class="spoiler-print-note">（ネタバレのため印刷では非表示）</span></span>';
+}
+function renderList(){
+  var list=$("scList"),items=filtered();
+  $("countLabel").textContent="（全"+state.scenarios.length+"件中 "+items.length+"件を表示）";
+  if(!state.scenarios.length){list.innerHTML='<p class="empty">まだシナリオが登録されていません。上のフォームから登録するか、「サンプルデータを入れる」で使用感を試せます。</p>';}
+  else if(!items.length){list.innerHTML='<p class="empty">条件に合うシナリオがありません。絞り込み条件を変えてみてください。</p>';}
+  else{
+    list.innerHTML=items.map(function(s){
+      var chipCls=s.status==="done"||s.status==="watched"?"chip status-done":(s.status==="want"?"chip status-want":"chip");
+      return '<div class="card"><div class="row"><strong class="grow">'+esc(s.title||"（無題）")+'</strong>'
+      +(+s.rating?'<span class="star">'+stars(+s.rating)+'</span>':"")
+      +'<span class="'+chipCls+'">'+STATUS[s.status]+'</span></div>'
+      +'<div class="meta">'+[esc(s.system||""),s.author?esc(s.author):"",s.players?esc(s.players):"",s.time?esc(s.time):"",s.ho?esc(s.ho):""].filter(Boolean).join("｜")+'</div>'
+      +((s.date||s.kp||s.members||s.character||s.ending)?'<div class="meta">'+[s.date?esc(s.date):"",s.kp?"KP: "+esc(s.kp):"",s.members?"同卓: "+esc(s.members):"",s.character?"PC: "+esc(s.character):"",s.ending?"結末: "+esc(s.ending):""].filter(Boolean).join("｜")+'</div>':"")
+      +(s.impression?'<div><strong>感想：</strong>'+spoilerHtml(s.impression,s.impressionSpoiler,s.id,"i")+'</div>':"")
+      +(s.memo?'<div><strong>メモ：</strong>'+spoilerHtml(s.memo,s.memoSpoiler,s.id,"m")+'</div>':"")
+      +'<div class="row noprint" style="margin-top:8px"><button type="button" data-edit="'+s.id+'">編集</button><button type="button" data-dup="'+s.id+'">複製</button><button type="button" class="danger" data-del="'+s.id+'">削除</button></div></div>';
+    }).join("");
+  }
+  list.querySelectorAll("[data-reveal]").forEach(function(b){b.addEventListener("click",function(){revealed[b.getAttribute("data-reveal")]=1;renderList();});});
+  list.querySelectorAll("[data-edit]").forEach(function(b){b.addEventListener("click",function(){startEdit(b.getAttribute("data-edit"));});});
+  list.querySelectorAll("[data-dup]").forEach(function(b){b.addEventListener("click",function(){
+    var s=state.scenarios.find(function(x){return x.id===b.getAttribute("data-dup");});
+    if(s){var c=cleanRec(JSON.parse(JSON.stringify(s)));c.id=uid();c.createdAt=Date.now();c.title=c.title+"（再戦）";state.scenarios.unshift(c);save();renderAll();}
+  });});
+  list.querySelectorAll("[data-del]").forEach(function(b){b.addEventListener("click",function(){
+    if(confirm("このシナリオの記録を削除しますか？")){state.scenarios=state.scenarios.filter(function(s){return s.id!==b.getAttribute("data-del");});save();renderAll();}
+  });});
+}
+
+/* summary */
+function renderSummary(){
+  var total=state.scenarios.length;
+  var done=state.scenarios.filter(function(s){return s.status==="done";}).length;
+  var watched=state.scenarios.filter(function(s){return s.status==="watched";}).length;
+  var want=state.scenarios.filter(function(s){return s.status==="want";}).length;
+  var year=new Date().getFullYear();
+  var doneYear=state.scenarios.filter(function(s){return s.status==="done"&&s.date.indexOf(String(year))===0;}).length;
+  var rated=state.scenarios.filter(function(s){return +s.rating>0;});
+  var avg=rated.length?(rated.reduce(function(a,s){return a+(+s.rating);},0)/rated.length).toFixed(1):"—";
+  $("statGrid").innerHTML=[["登録シナリオ数",total],["通過済み",done],["視聴・読了済み",watched],["遊びたい",want],[year+"年の通過数",doneYear],["平均評価",avg]].map(function(p){
+    return '<div class="stat"><div class="num">'+p[1]+'</div><div class="cap">'+p[0]+'</div></div>';
+  }).join("");
+  var bySys={};
+  state.scenarios.forEach(function(s){var k=s.system||"（未設定）";bySys[k]=bySys[k]||{total:0,done:0};bySys[k].total++;if(s.status==="done")bySys[k].done++;});
+  var keys=Object.keys(bySys).sort(function(a,b){return bySys[b].total-bySys[a].total;});
+  $("systemStats").innerHTML=keys.length?("<table><tr><th>システム</th><th>登録数</th><th>通過数</th></tr>"+keys.map(function(k){return "<tr><td>"+esc(k)+"</td><td>"+bySys[k].total+"</td><td>"+bySys[k].done+"</td></tr>";}).join("")+"</table>"):'<p class="empty">データがありません。</p>';
+  var pub=state.scenarios.filter(function(s){return s.status==="done"||s.status==="watched";})
+    .sort(function(a,b){return (a.date||"9999")<(b.date||"9999")?-1:(a.date||"9999")>(b.date||"9999")?1:0;});
+  $("publicList").innerHTML=pub.length?("<table><tr><th>通過日</th><th>シナリオ名</th><th>システム</th><th>KP / GM</th><th>結末</th><th>評価</th><th>区分</th></tr>"+pub.map(function(s){
+    return "<tr><td>"+esc(s.date||"—")+"</td><td>"+esc(s.title)+"</td><td>"+esc(s.system)+"</td><td>"+esc(s.kp)+"</td><td>"+esc(s.ending)+"</td><td>"+(+s.rating?stars(+s.rating):"—")+"</td><td>"+(s.status==="done"?"通過":"視聴")+"</td></tr>";
+  }).join("")+"</table>"):'<p class="empty">通過・視聴済みのシナリオがまだありません。</p>';
+}
+function renderAll(){refreshSystemFilter();renderList();renderSummary();}
+
+/* form */
+var editingId=null;
+function startEdit(id){
+  var s=state.scenarios.find(function(x){return x.id===id;});if(!s)return;
+  editingId=id;
+  $("f-title").value=s.title;$("f-system").value=s.system;$("f-author").value=s.author;
+  $("f-players").value=s.players;$("f-time").value=s.time;$("f-status").value=s.status;
+  $("f-ho").value=s.ho;$("f-date").value=s.date;$("f-kp").value=s.kp;
+  $("f-members").value=s.members;$("f-character").value=s.character;$("f-ending").value=s.ending;
+  $("f-rating").value=s.rating;$("f-impression").value=s.impression;$("f-impression-spoiler").checked=s.impressionSpoiler;
+  $("f-memo").value=s.memo;$("f-memo-spoiler").checked=s.memoSpoiler;
+  $("f-cancelEdit").style.display="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("f-cancelEdit").addEventListener("click",function(){editingId=null;$("scForm").reset();$("f-cancelEdit").style.display="none";});
+$("scForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var rec=cleanRec({id:editingId||uid(),createdAt:Date.now(),
+    title:$("f-title").value.trim(),system:$("f-system").value.trim(),author:$("f-author").value.trim(),
+    players:$("f-players").value.trim(),time:$("f-time").value.trim(),status:$("f-status").value,
+    ho:$("f-ho").value,date:$("f-date").value,kp:$("f-kp").value.trim(),
+    members:$("f-members").value.trim(),character:$("f-character").value.trim(),ending:$("f-ending").value.trim(),
+    rating:$("f-rating").value,impression:$("f-impression").value.trim(),impressionSpoiler:$("f-impression-spoiler").checked,
+    memo:$("f-memo").value.trim(),memoSpoiler:$("f-memo-spoiler").checked});
+  if(!rec.title){alert("シナリオ名を入力してください。");return;}
+  if(!editingId&&state.scenarios.length>=FREE_LIMIT){alert("無料お試し版では登録は"+FREE_LIMIT+"件までです。本編版では無制限に登録でき、JSON／CSVでの書き出し・読み込みも使えます。");return;}
+  if(editingId){
+    var old=state.scenarios.find(function(x){return x.id===editingId;});
+    rec.createdAt=old?old.createdAt:rec.createdAt;
+    state.scenarios=state.scenarios.map(function(s){return s.id===editingId?rec:s;});
+  }else{state.scenarios.unshift(rec);}
+  editingId=null;$("scForm").reset();$("f-cancelEdit").style.display="none";
+  save();renderAll();
+});
+
+/* toolbar */
+$("printBtn").addEventListener("click",function(){window.print();});
+$("wipeBtn").addEventListener("click",function(){
+  if(confirm("全データを削除します。元に戻せません。よろしいですか？")){
+    state={scenarios:[]};editingId=null;revealed={};save();renderAll();
+  }
+});
+$("sampleBtn").addEventListener("click",function(){
+  if(state.scenarios.length&&!confirm("サンプルデータを追加しますか？（既存データに追記されます）"))return;
+  loadSample();save();renderAll();
+});
+function loadSample(){
+  var now=Date.now();
+  var rows=[
+    {title:"霧の港町と消えた灯台守",system:"クトゥルフ神話TRPG",author:"架空シナリオ工房",players:"3〜4人",time:"4時間",ho:"HOなし",status:"done",date:"2026-11-15",kp:"たかし",members:"みく、けん",character:"探索者・佐藤健一",ending:"全生還",rating:"5",impression:"港町の探索と聞き込みが中心の王道シナリオ。灯台の地下の場面は鳥肌ものだった。",impressionSpoiler:false,memo:"続編「第2話」も通過済み。自分がKPで回すのもあり。",memoSpoiler:false},
+    {title:"星屑ドライブインの夜",system:"クトゥルフ神話TRPG",author:"架空シナリオ工房",players:"2人",time:"3時間",ho:"秘匿HOあり",status:"done",date:"2026-11-22",kp:"みく",members:"けん",character:"記者・林美咲",ending:"エンドA（1名不定の狂気）",rating:"4",impression:"HOの秘密が明かされる中盤の展開が最高だった。",impressionSpoiler:false,memo:"真相はドライブインの店主が……（詳細は伏せる）。再戦不可（秘匿HOのため）。",memoSpoiler:true},
+    {title:"月影の忍び衆",system:"シノビガミ",author:"架空シナリオ工房",players:"4人",time:"5時間",ho:"HOあり（公開）",status:"scheduled",date:"",kp:"",members:"たかし、みく、けん",character:"",ending:"",rating:"0",impression:"",impressionSpoiler:false,memo:"来月予定。キャラシを事前に作っておくこと。",memoSpoiler:false},
+    {title:"笑う密室と探偵助手",system:"インセイン",author:"架空シナリオ工房",players:"3人",time:"3時間",ho:"秘匿HOあり",status:"want",date:"",kp:"",members:"",character:"",ending:"",rating:"0",impression:"評判が高くて気になっているミステリー風シナリオ。",impressionSpoiler:false,memo:"BOOTHで販売中。セール時に買う。",memoSpoiler:false},
+    {title:"深海の歌声（リプレイ動画）",system:"クトゥルフ神話TRPG",author:"動画卓チャンネル",players:"4人",time:"動画全3本",ho:"HOなし",status:"watched",date:"2026-10-30",kp:"動画内KP",members:"",character:"",ending:"2名ロスト",rating:"3",impression:"演出が凝っていて勉強になった。自分でも回してみたい。",impressionSpoiler:false,memo:"",memoSpoiler:false},
+    {title:"砂漠のキャラバンと銀の剣",system:"ソード・ワールド2.5",author:"架空シナリオ工房",players:"4〜5人",time:"6時間",ho:"HOなし",status:"want",date:"",kp:"",members:"",character:"",ending:"",rating:"0",impression:"",impressionSpoiler:false,memo:"レベル3〜4想定。パーティの予定が合えば年内に。",memoSpoiler:false}
+  ];
+  rows.forEach(function(r,i){r.id=uid()+"s"+i;r.createdAt=now-i*1000;state.scenarios.push(cleanRec(r));});
+}
+applyPrintMode();
+load();renderAll();
+})();
+</script>
+</body>
+</html>
