@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoC探索者台帳 ミニ版｜クトゥルフ神話TRPG専用シート【無料ミニ版】｜ライブデモ</title>
+<style>
+:root{
+  --bg:#F7F3E9; --surface:#FFFDF6; --surface2:#EFE8D8; --text:#1E2A24; --muted:#6B7263;
+  --border:#D8CFB8; --accent:#0F2A21; --accent2:#C6A15B; --on-accent:#F7F3E9;
+  --danger:#A93226; --ok:#2E6B45; --chip:#E9E1CB; --warn:#A3540F;
+  --cover:#0F2A21; --cover2:#1C4636;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header{background:linear-gradient(180deg,var(--cover2),var(--cover));color:var(--on-accent);padding:20px 16px 14px;border-bottom:3px double var(--accent2)}
+header .inner{max-width:1080px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px;color:var(--on-accent)}
+h1 .gold{color:var(--accent2)}
+.sub{color:#D9D2BC;font-size:13px;margin:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px;align-items:center}
+button{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:var(--accent2)}
+button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+button.danger{color:var(--danger)}
+button.small{font-size:12.5px;padding:4px 10px}
+.toolbar button{background:transparent;color:var(--on-accent);border-color:#5A7263}
+.toolbar button:hover{border-color:var(--accent2)}
+.toolbar button.primary{background:var(--accent2);color:var(--cover);border-color:var(--accent2);font-weight:700}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;max-width:1080px;margin:0 auto;padding:10px 16px 0}
+nav.tabs button{border-bottom-left-radius:0;border-bottom-right-radius:0;border-bottom:none;padding:9px 16px;background:var(--surface2)}
+nav.tabs button.active{background:var(--surface);color:var(--accent);font-weight:700;border-color:var(--accent2)}
+main{max-width:1080px;margin:0 auto;padding:0 16px 40px}
+section.panel{background:var(--surface);border:1px solid var(--border);border-radius:0 12px 12px 12px;padding:18px;display:none}
+section.panel.active{display:block}
+h2{font-size:17px;margin:4px 0 12px;border-left:4px solid var(--accent2);padding-left:8px;color:var(--accent)}
+h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 3px}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;font:inherit;font-size:14px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+textarea{min-height:64px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:0 16px}
+.grid8{display:grid;grid-template-columns:repeat(8,1fr);gap:0 10px}
+@media(max-width:640px){.grid2,.grid3,.grid4{grid-template-columns:1fr}.grid8{grid-template-columns:repeat(4,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
+th,td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:var(--surface2);font-weight:700}
+.card{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin:10px 0;background:var(--surface)}
+.card .meta{font-size:12.5px;color:var(--muted)}
+.chip{display:inline-block;background:var(--chip);border-radius:999px;padding:1px 10px;font-size:12px;margin:2px 4px 2px 0}
+.chip.status-active{background:var(--ok);color:#fff}
+.chip.status-lost{background:var(--danger);color:#fff}
+.chip.status-hospital{background:var(--warn);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}
+.grow{flex:1 1 auto}
+.note{font-size:12.5px;color:var(--muted)}
+.empty{color:var(--muted);font-size:13.5px;padding:10px 0}
+.star{color:var(--accent2);letter-spacing:2px}
+.sanbar{background:#E3DCC6;border-radius:999px;height:10px;overflow:hidden;min-width:120px}
+.sanbar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:999px}
+.skillrow{display:grid;grid-template-columns:1fr 110px 40px;gap:8px;margin:6px 0;align-items:center}
+.filters{border:1px solid var(--border);border-radius:10px;padding:6px 14px 14px;margin:14px 0;background:var(--surface2)}
+.grouphead{font-size:15px;font-weight:700;color:var(--accent);border-bottom:2px solid var(--accent2);padding-bottom:4px;margin:20px 0 6px}
+footer{max-width:1080px;margin:0 auto;padding:0 16px 30px;color:var(--muted);font-size:12px}
+@media print{
+  :root{--bg:#fff;--surface:#fff;--surface2:#f2f2f2;--text:#000;--muted:#444;--border:#aaa;--chip:#eee;--accent:#000;--accent2:#555;--cover:#fff;--cover2:#fff;--on-accent:#000}
+  header{background:#fff;border-bottom:1px solid #000}
+  header .sub{color:#444}
+  .toolbar,nav.tabs,.noprint,.filters,form{display:none!important}
+  section.panel{display:block!important;border:none;padding:6px 0}
+  body{background:#fff;color:#000}
+  .chip.status-active,.chip.status-lost,.chip.status-hospital{background:#eee;color:#000}
+}
+</style>
+<style>
+/* lk-upgrade: 本編版への案内バー（印刷時は非表示） */
+.lk-upgrade-bar{background:#0F2A21;color:#F7F3E9;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:13px;line-height:1.5;padding:8px 12px;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.lk-upgrade-bar .lk-upgrade-btn{background:#C6A15B;color:#0F2A21;text-decoration:none;font-weight:700;border-radius:999px;padding:3px 14px;white-space:nowrap}
+.lk-upgrade-bar .lk-upgrade-btn:hover{opacity:.85}
+.lk-upgrade-bar .lk-upgrade-close{background:transparent;border:none;color:#F7F3E9;font-size:16px;line-height:1;cursor:pointer;padding:2px 6px;opacity:.75;font-family:inherit}
+.lk-upgrade-bar .lk-upgrade-close:hover{opacity:1}
+@media print{.lk-upgrade-bar{display:none!important}}
+</style>
+<style>
+/* lk-demo-note: ライブデモ注記（デモコピー側だけの追加） */
+.lk-demo-note{background:#F7F3E9;color:#0F2A21;border-bottom:2px solid #C6A15B;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;font-size:12.5px;line-height:1.6;padding:7px 12px;text-align:center}
+.lk-demo-note a{color:#0F2A21;font-weight:700}
+@media print{.lk-demo-note{display:none!important}}
+</style>
+</head>
+<body>
+<div class="lk-demo-note">これはブラウザで触れるライブデモです。データはこのブラウザにだけ保存されます（ダウンロード版の無料版と中身は同じです）。 <a href="https://booth.pm/ja/items/9270120" target="_blank" rel="noopener">BOOTHで本編版／ダウンロード版を見る</a> ｜ <a href="../">デモ一覧へ</a></div>
+
+<div class="lk-upgrade-bar" id="lk-upgrade-bar">
+<span class="lk-upgrade-text">本編版（¥800）は探索者登録が無制限＋成長履歴シート＋JSON/CSV書き出し・読み込み対応（ミニ版は探索者1人まで）</span>
+<a class="lk-upgrade-btn" href="https://booth.pm/ja/items/9270120" target="_blank" rel="noopener">本編版を見る</a>
+<button type="button" class="lk-upgrade-close" aria-label="この案内を閉じる" onclick="document.getElementById('lk-upgrade-bar').style.display='none'">×</button>
+</div>
+<header>
+  <div class="inner">
+  <h1>CoC探索者台帳 ミニ版 <span class="gold">｜クトゥルフ神話TRPG専用【無料ミニ版】</span></h1>
+  <p class="sub">無料ミニ版です。探索者1人の管理とセッション記録だけを使える体験版です。本編版では、探索者の登録が無制限になり、成長履歴シートとデータの書き出し／読み込み（JSON／CSV）が使えるようになります。</p>
+  <div class="toolbar">
+    <button id="printBtn" type="button" class="primary">🖨 印刷 / PDF出力</button>
+    <button id="sampleBtn" type="button">サンプルデータを入れる</button>
+    <button id="wipeBtn" type="button">全データ削除</button>
+  </div>
+  </div>
+</header>
+<nav class="tabs">
+  <button type="button" data-tab="investigators" class="active">① 探索者管理</button>
+  <button type="button" data-tab="sessions">② セッション記録</button>
+</nav>
+<main>
+<!-- ============ ① 探索者管理 ============ -->
+<section class="panel active" id="panel-investigators">
+  <h2>探索者を登録する</h2>
+  <form id="pcForm">
+    <div class="grid3">
+      <div><label>探索者名 *</label><input type="text" id="p-name" placeholder="例：佐藤健一"></div>
+      <div><label>プレイヤー名</label><input type="text" id="p-player" placeholder="例：けん"></div>
+      <div><label>職業</label><input type="text" id="p-job" placeholder="例：私立探偵"></div>
+    </div>
+    <div class="grid4">
+      <div><label>年齢</label><input type="text" id="p-age" placeholder="例：34"></div>
+      <div><label>性別</label><input type="text" id="p-gender" placeholder="例：男"></div>
+      <div><label>出身・時代</label><input type="text" id="p-origin" placeholder="例：東京／現代"></div>
+      <div><label>対応する版</label>
+        <select id="p-edition"><option value="7版">新版（7版）</option><option value="6版">クラシック（6版）</option><option value="その他">その他</option></select></div>
+    </div>
+    <div class="grid2">
+      <div><label>状態</label>
+        <select id="p-status">
+          <option value="active">現役</option>
+          <option value="rest">休養中</option>
+          <option value="hospital">入院・療養中</option>
+          <option value="retired">引退</option>
+          <option value="lost">ロスト</option>
+        </select></div>
+      <div><label>クトゥルフ神話技能（最大正気度の計算に使います）</label><input type="number" id="p-mythos" min="0" max="99" placeholder="例：5"></div>
+    </div>
+    <h3>能力値</h3>
+    <div class="grid8">
+      <div><label>STR</label><input type="number" id="p-str" min="0" max="999"></div>
+      <div><label>CON</label><input type="number" id="p-con" min="0" max="999"></div>
+      <div><label>POW</label><input type="number" id="p-pow" min="0" max="999"></div>
+      <div><label>DEX</label><input type="number" id="p-dex" min="0" max="999"></div>
+      <div><label>APP</label><input type="number" id="p-app" min="0" max="999"></div>
+      <div><label>SIZ</label><input type="number" id="p-siz" min="0" max="999"></div>
+      <div><label>INT</label><input type="number" id="p-int" min="0" max="999"></div>
+      <div><label>EDU</label><input type="number" id="p-edu" min="0" max="999"></div>
+    </div>
+    <h3>現在値</h3>
+    <div class="grid4">
+      <div><label>SAN 現在値</label><input type="number" id="p-san" min="0" max="999"></div>
+      <div><label>HP 現在値</label><input type="number" id="p-hp" min="0" max="999"></div>
+      <div><label>HP 最大値</label><input type="number" id="p-hpmax" min="0" max="999"></div>
+      <div><label>MP 現在値</label><input type="number" id="p-mp" min="0" max="999"></div>
+    </div>
+    <div class="grid4">
+      <div><label>MP 最大値</label><input type="number" id="p-mpmax" min="0" max="999"></div>
+      <div><label>幸運</label><input type="number" id="p-luck" min="0" max="999"></div>
+      <div><label>ダメージボーナス</label><input type="text" id="p-db" placeholder="例：+1D4"></div>
+      <div><label>ビルド</label><input type="text" id="p-build" placeholder="例：1"></div>
+    </div>
+    <p class="note">最大正気度は「99 − クトゥルフ神話技能」で自動計算して表示します（現在値の上限チェックには使いません）。</p>
+    <h3>技能</h3>
+    <div id="skillRows"></div>
+    <div class="row noprint" style="margin-top:8px">
+      <select id="skillPreset" style="width:auto"></select>
+      <button type="button" id="skillPresetAdd">プリセットから追加</button>
+      <button type="button" id="skillAdd">技能を1行追加</button>
+    </div>
+    <div><label>メモ（背景・所持品・関係者など）</label><textarea id="p-memo" placeholder="例：元刑事。港町の事件以来、灯台恐怖症気味"></textarea></div>
+    <div class="row" style="margin-top:14px">
+      <button type="submit" class="primary">この内容で登録する</button>
+      <button type="button" id="p-cancelEdit" class="noprint" style="display:none">編集をやめる</button>
+    </div>
+  </form>
+
+  <div class="filters noprint">
+    <div class="grid2">
+      <div><label>キーワード検索</label><input type="text" id="q-pc-text" placeholder="探索者名・職業・プレイヤー名など"></div>
+      <div><label>状態で絞り込み</label>
+        <select id="q-pc-status"><option value="">すべて</option><option value="active">現役</option><option value="rest">休養中</option><option value="hospital">入院・療養中</option><option value="retired">引退</option><option value="lost">ロスト</option></select></div>
+    </div>
+  </div>
+  <h3>探索者一覧 <span class="note" id="pcCountLabel"></span></h3>
+  <div id="pcList"></div>
+</section>
+
+<!-- ============ ② セッション記録 ============ -->
+<section class="panel" id="panel-sessions">
+  <h2>セッションを記録する</h2>
+  <form id="ssForm">
+    <div class="grid2">
+      <div><label>シナリオ名 *</label><input type="text" id="s-title" placeholder="例：霧の港町と消えた灯台守"></div>
+      <div><label>日付</label><input type="date" id="s-date"></div>
+    </div>
+    <div class="grid3">
+      <div><label>KP</label><input type="text" id="s-kp" placeholder="例：たかし"></div>
+      <div><label>同卓者</label><input type="text" id="s-members" placeholder="例：みく、けん"></div>
+      <div><label>参加した探索者（登録済みから選択）</label><select id="s-pc"><option value="">（未選択）</option></select></div>
+    </div>
+    <div class="grid3">
+      <div><label>結末</label>
+        <input type="text" id="s-ending" list="endingList" placeholder="例：全生還">
+        <datalist id="endingList">
+          <option value="全生還"></option>
+          <option value="生還"></option>
+          <option value="一部ロスト"></option>
+          <option value="ロスト"></option>
+          <option value="発狂・入院"></option>
+          <option value="継続中"></option>
+        </datalist></div>
+      <div><label>その探索者のSAN増減</label><input type="text" id="s-san" placeholder="例：-3／+1D6"></div>
+      <div><label>評価（1〜5）</label>
+        <select id="s-rating"><option value="0">未評価</option><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option></select></div>
+    </div>
+    <div class="grid2">
+      <div><label>推奨技能メモ（回す側の記録に）</label><input type="text" id="s-skills" placeholder="例：目星・聞き耳・図書館が刺さる"></div>
+      <div><label>入手アイテム・報酬</label><input type="text" id="s-items" placeholder="例：銀の鍵、報酬金"></div>
+    </div>
+    <div><label>あらすじ・名場面</label><textarea id="s-story" placeholder="どんな事件で、どう決着したか"></textarea></div>
+    <div><label>次回へのメモ</label><textarea id="s-next" style="min-height:52px" placeholder="継続の場合の引き継ぎ事項など"></textarea></div>
+    <div class="row" style="margin-top:14px">
+      <button type="submit" class="primary">この内容で記録する</button>
+      <button type="button" id="s-cancelEdit" class="noprint" style="display:none">編集をやめる</button>
+    </div>
+  </form>
+
+  <div class="filters noprint">
+    <div class="grid2">
+      <div><label>キーワード検索</label><input type="text" id="q-ss-text" placeholder="シナリオ名・KP・同卓者・探索者名など"></div>
+      <div><label>並び順</label>
+        <select id="q-ss-sort"><option value="new">登録が新しい順</option><option value="date">日付が新しい順</option><option value="rating">評価が高い順</option></select></div>
+    </div>
+  </div>
+  <h3>セッション記録一覧 <span class="note" id="ssCountLabel"></span></h3>
+  <div id="ssList"></div>
+</section>
+
+</main>
+<footer>
+  CoC探索者台帳【無料ミニ版】／ 探索者は1人まで。本編版では無制限＋成長履歴シート＋JSON／CSV書き出し・読み込み対応。データはお使いのブラウザ（localStorage）に保存されます。<br>
+  管理をはじめとした一部工程にAIを使用しています。個人のTRPGプレイ記録用途に自由にお使いいただけます。本ツールはクトゥルフ神話TRPGの公式ツールではありません。
+</footer>
+<script>
+(function(){
+"use strict";
+var KEY="demo_cocInvestigatorLedgerFree_v1";
+var FREE_PC_LIMIT=1;
+var PC_STATUS={active:"現役",rest:"休養中",hospital:"入院・療養中",retired:"引退",lost:"ロスト"};
+var GROWTH_TYPE={check:"技能成長チェック",skill:"技能の成長",san:"SAN増減",status:"能力値・ステータスの変化",learn:"新規習得",item:"アイテム入手",relation:"人間関係の変化",madness:"狂気・後遺症",other:"その他"};
+var SKILL_PRESETS=["目星","聞き耳","図書館","回避","応急手当","精神分析","説得","心理学","隠れる","忍び歩き","写真術","運転（自動車）","電気修理","機械修理","ナビゲート","追跡","登攀","水泳","投擲","近接戦闘（格闘）","射撃（拳銃）","医学","歴史","考古学","オカルト","信用","言いくるめ","母国語","ほかの言語","クトゥルフ神話"];
+var state={investigators:[],sessions:[],growth:[]};
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function num(v){var n=parseFloat(v);return isNaN(n)?null:n;}
+function cleanSkill(s){s=(s&&typeof s==="object")?s:{};return {name:String(s.name||""),value:String(s.value||"")};}
+function cleanPC(r){
+  r=(r&&typeof r==="object")?r:{};
+  return {id:String(r.id||uid()),name:String(r.name||""),player:String(r.player||""),job:String(r.job||""),
+    age:String(r.age||""),gender:String(r.gender||""),origin:String(r.origin||""),
+    edition:["7版","6版","その他"].indexOf(r.edition)>=0?r.edition:"7版",
+    status:PC_STATUS[r.status]?r.status:"active",
+    str:String(r.str||""),con:String(r.con||""),pow:String(r.pow||""),dex:String(r.dex||""),
+    app:String(r.app||""),siz:String(r.siz||""),int:String(r.int||""),edu:String(r.edu||""),
+    san:String(r.san||""),hp:String(r.hp||""),hpMax:String(r.hpMax||""),mp:String(r.mp||""),mpMax:String(r.mpMax||""),
+    luck:String(r.luck||""),db:String(r.db||""),build:String(r.build||""),mythos:String(r.mythos||""),
+    skills:Array.isArray(r.skills)?r.skills.map(cleanSkill).filter(function(s){return s.name||s.value;}):[],
+    memo:String(r.memo||""),createdAt:+r.createdAt||0};
+}
+function cleanSS(r){
+  r=(r&&typeof r==="object")?r:{};
+  return {id:String(r.id||uid()),title:String(r.title||""),date:String(r.date||""),kp:String(r.kp||""),
+    members:String(r.members||""),pcId:String(r.pcId||""),pcName:String(r.pcName||""),
+    ending:String(r.ending||""),sanDelta:String(r.sanDelta||""),skills:String(r.skills||""),
+    items:String(r.items||""),story:String(r.story||""),nextMemo:String(r.nextMemo||""),
+    rating:(+r.rating>=0&&+r.rating<=5)?String(+r.rating||0):"0",createdAt:+r.createdAt||0};
+}
+function cleanGR(r){
+  r=(r&&typeof r==="object")?r:{};
+  return {id:String(r.id||uid()),pcId:String(r.pcId||""),date:String(r.date||""),
+    type:GROWTH_TYPE[r.type]?r.type:"other",target:String(r.target||""),before:String(r.before||""),
+    after:String(r.after||""),memo:String(r.memo||""),createdAt:+r.createdAt||0};
+}
+function normalize(d){
+  var base={investigators:[],sessions:[],growth:[]};
+  if(!d||typeof d!=="object")return base;
+  if(Array.isArray(d.investigators))base.investigators=d.investigators.map(cleanPC);
+  if(Array.isArray(d.sessions))base.sessions=d.sessions.map(cleanSS);
+  if(Array.isArray(d.growth))base.growth=d.growth.map(cleanGR);
+  return base;
+}
+function load(){try{var raw=localStorage.getItem(KEY);if(raw){state=normalize(JSON.parse(raw));}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){alert("保存できませんでした（ブラウザの容量制限の可能性）");}}
+function stars(n){var s="";for(var i=0;i<5;i++)s+=(i<n?"★":"☆");return s;}
+function pcById(id){return state.investigators.find(function(p){return p.id===id;})||null;}
+function sanMaxOf(p){var m=num(p.mythos);return m==null?null:99-m;}
+var $=function(id){return document.getElementById(id);};
+
+/* tabs */
+var tabBtns=document.querySelectorAll("nav.tabs button");
+tabBtns.forEach(function(b){b.addEventListener("click",function(){
+  tabBtns.forEach(function(x){x.classList.remove("active");});
+  b.classList.add("active");
+  document.querySelectorAll("section.panel").forEach(function(p){p.classList.remove("active");});
+  $("panel-"+b.getAttribute("data-tab")).classList.add("active");
+});});
+
+/* ---------- 探索者フォーム（技能行） ---------- */
+function addSkillRow(name,value){
+  var row=document.createElement("div");row.className="skillrow";
+  row.innerHTML='<input type="text" class="sk-name" placeholder="技能名" value="'+esc(name||"")+'">'
+    +'<input type="number" class="sk-value" placeholder="値" min="0" max="999" value="'+esc(value||"")+'">'
+    +'<button type="button" class="sk-del" aria-label="この技能を削除">×</button>';
+  row.querySelector(".sk-del").addEventListener("click",function(){row.remove();});
+  $("skillRows").appendChild(row);
+}
+function collectSkills(){
+  var out=[];
+  document.querySelectorAll("#skillRows .skillrow").forEach(function(row){
+    var n=row.querySelector(".sk-name").value.trim(),v=row.querySelector(".sk-value").value.trim();
+    if(n||v)out.push({name:n,value:v});
+  });
+  return out;
+}
+var presetSel=$("skillPreset");
+presetSel.innerHTML=SKILL_PRESETS.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join("");
+$("skillPresetAdd").addEventListener("click",function(){addSkillRow(presetSel.value,"");});
+$("skillAdd").addEventListener("click",function(){addSkillRow("","");});
+
+/* ---------- 探索者 CRUD ---------- */
+var pcEditingId=null;
+function pcFormValues(){
+  return {name:$("p-name").value.trim(),player:$("p-player").value.trim(),job:$("p-job").value.trim(),
+    age:$("p-age").value.trim(),gender:$("p-gender").value.trim(),origin:$("p-origin").value.trim(),
+    edition:$("p-edition").value,status:$("p-status").value,
+    str:$("p-str").value,con:$("p-con").value,pow:$("p-pow").value,dex:$("p-dex").value,
+    app:$("p-app").value,siz:$("p-siz").value,int:$("p-int").value,edu:$("p-edu").value,
+    san:$("p-san").value,hp:$("p-hp").value,hpMax:$("p-hpmax").value,mp:$("p-mp").value,mpMax:$("p-mpmax").value,
+    luck:$("p-luck").value,db:$("p-db").value.trim(),build:$("p-build").value.trim(),mythos:$("p-mythos").value,
+    skills:collectSkills(),memo:$("p-memo").value.trim()};
+}
+function fillPCForm(p){
+  $("p-name").value=p.name;$("p-player").value=p.player;$("p-job").value=p.job;
+  $("p-age").value=p.age;$("p-gender").value=p.gender;$("p-origin").value=p.origin;
+  $("p-edition").value=p.edition;$("p-status").value=p.status;
+  $("p-str").value=p.str;$("p-con").value=p.con;$("p-pow").value=p.pow;$("p-dex").value=p.dex;
+  $("p-app").value=p.app;$("p-siz").value=p.siz;$("p-int").value=p.int;$("p-edu").value=p.edu;
+  $("p-san").value=p.san;$("p-hp").value=p.hp;$("p-hpmax").value=p.hpMax;$("p-mp").value=p.mp;$("p-mpmax").value=p.mpMax;
+  $("p-luck").value=p.luck;$("p-db").value=p.db;$("p-build").value=p.build;$("p-mythos").value=p.mythos;
+  $("skillRows").innerHTML="";p.skills.forEach(function(s){addSkillRow(s.name,s.value);});
+  $("p-memo").value=p.memo;
+}
+function startPCEdit(id){
+  var p=pcById(id);if(!p)return;
+  pcEditingId=id;fillPCForm(p);
+  $("p-cancelEdit").style.display="";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("p-cancelEdit").addEventListener("click",function(){pcEditingId=null;$("pcForm").reset();$("skillRows").innerHTML="";$("p-cancelEdit").style.display="none";});
+$("pcForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  if(!pcEditingId&&state.investigators.length>=FREE_PC_LIMIT){alert("無料ミニ版では探索者の登録は"+FREE_PC_LIMIT+"人までです。本編版では無制限に登録でき、成長履歴シートとJSON／CSVでの書き出し・読み込みも使えます。");return;}
+  var v=pcFormValues();
+  if(!v.name){alert("探索者名を入力してください。");return;}
+  var rec=cleanPC(Object.assign({id:pcEditingId||uid(),createdAt:Date.now()},v));
+  if(pcEditingId){
+    var old=pcById(pcEditingId);rec.createdAt=old?old.createdAt:rec.createdAt;
+    state.investigators=state.investigators.map(function(p){return p.id===pcEditingId?rec:p;});
+    state.sessions.forEach(function(s){if(s.pcId===rec.id)s.pcName=rec.name;});
+  }else{state.investigators.unshift(rec);}
+  pcEditingId=null;$("pcForm").reset();$("skillRows").innerHTML="";$("p-cancelEdit").style.display="none";
+  save();renderAll();
+});
+
+/* ---------- 探索者一覧 ---------- */
+var pcFilters={text:"",status:""};
+["q-pc-text","q-pc-status"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    pcFilters={text:$("q-pc-text").value.trim(),status:$("q-pc-status").value};
+    renderPCList();
+  });
+});
+function renderPCList(){
+  var list=$("pcList");
+  var items=state.investigators.filter(function(p){
+    if(pcFilters.status&&p.status!==pcFilters.status)return false;
+    if(pcFilters.text){
+      var hay=(p.name+" "+p.player+" "+p.job).toLowerCase();
+      if(hay.indexOf(pcFilters.text.toLowerCase())<0)return false;
+    }
+    return true;
+  });
+  $("pcCountLabel").textContent="（全"+state.investigators.length+"人中 "+items.length+"人を表示）";
+  if(!state.investigators.length){list.innerHTML='<p class="empty">まだ探索者が登録されていません。上のフォームから登録するか、「サンプルデータを入れる」で使用感を試せます。</p>';return;}
+  if(!items.length){list.innerHTML='<p class="empty">条件に合う探索者がいません。絞り込み条件を変えてみてください。</p>';return;}
+  list.innerHTML=items.map(function(p){
+    var smax=sanMaxOf(p),sanN=num(p.san);
+    var pct=(sanN!=null&&smax)?Math.max(0,Math.min(100,Math.round(sanN/smax*100))):0;
+    var sessCount=state.sessions.filter(function(s){return s.pcId===p.id;}).length;
+    var growCount=state.growth.filter(function(g){return g.pcId===p.id;}).length;
+    var topSkills=p.skills.slice().sort(function(a,b){return (num(b.value)||0)-(num(a.value)||0);}).slice(0,5);
+    var chipCls=p.status==="active"?"chip status-active":(p.status==="lost"?"chip status-lost":(p.status==="hospital"?"chip status-hospital":"chip"));
+    return '<div class="card"><div class="row"><strong class="grow">'+esc(p.name||"（無名）")+'</strong>'
+      +'<span class="'+chipCls+'">'+PC_STATUS[p.status]+'</span>'
+      +'<span class="chip">'+esc(p.edition)+'</span></div>'
+      +'<div class="meta">'+[p.job?esc(p.job):"",p.player?"PL: "+esc(p.player):"",p.age?esc(p.age)+"歳":"",p.origin?esc(p.origin):""].filter(Boolean).join("｜")+'</div>'
+      +'<div class="row" style="margin-top:6px"><span><strong>SAN</strong> '+(p.san!==""?esc(p.san):"—")+(smax!=null?' / '+smax:"")+'</span>'
+      +'<span class="sanbar grow"><i style="width:'+pct+'%"></i></span>'
+      +'<span class="note">HP '+(p.hp!==""?esc(p.hp):"—")+(p.hpMax?' / '+esc(p.hpMax):"")+'｜MP '+(p.mp!==""?esc(p.mp):"—")+(p.mpMax?' / '+esc(p.mpMax):"")+'｜幸運 '+(p.luck!==""?esc(p.luck):"—")+'</span></div>'
+      +(topSkills.length?'<div style="margin-top:4px">'+topSkills.map(function(s){return '<span class="chip">'+esc(s.name)+' '+esc(s.value)+'</span>';}).join("")+'</div>':"")
+      +'<div class="meta" style="margin-top:4px">参加セッション '+sessCount+'件</div>'
+      +(p.memo?'<div style="margin-top:4px">'+esc(p.memo)+'</div>':"")
+      +'<div class="row noprint" style="margin-top:8px">'
+      +'<button type="button" data-sanminus="'+p.id+'">SAN −1</button>'
+      +'<button type="button" data-sanplus="'+p.id+'">SAN ＋1</button>'
+      +'<button type="button" data-pcedit="'+p.id+'">編集</button>'
+      +'<button type="button" data-pcdup="'+p.id+'">複製</button>'
+      +'<button type="button" class="danger" data-pcdel="'+p.id+'">削除</button></div></div>';
+  }).join("");
+  list.querySelectorAll("[data-sanminus]").forEach(function(b){b.addEventListener("click",function(){adjustSan(b.getAttribute("data-sanminus"),-1);});});
+  list.querySelectorAll("[data-sanplus]").forEach(function(b){b.addEventListener("click",function(){adjustSan(b.getAttribute("data-sanplus"),1);});});
+  list.querySelectorAll("[data-pcedit]").forEach(function(b){b.addEventListener("click",function(){startPCEdit(b.getAttribute("data-pcedit"));});});
+  list.querySelectorAll("[data-pcdup]").forEach(function(b){b.addEventListener("click",function(){
+    var p=pcById(b.getAttribute("data-pcdup"));if(!p)return;
+    var c=cleanPC(JSON.parse(JSON.stringify(p)));c.id=uid();c.createdAt=Date.now();c.name=c.name+"（複製）";
+    state.investigators.unshift(c);save();renderAll();
+  });});
+  list.querySelectorAll("[data-pcdel]").forEach(function(b){b.addEventListener("click",function(){
+    if(confirm("この探索者の登録を削除しますか？（セッション記録・成長履歴は残りますが、紐付けは外れます）")){
+      var id=b.getAttribute("data-pcdel");
+      state.investigators=state.investigators.filter(function(p){return p.id!==id;});
+      state.sessions.forEach(function(s){if(s.pcId===id)s.pcId="";});
+      state.growth=state.growth.filter(function(g){return g.pcId!==id;});
+      save();renderAll();
+    }
+  });});
+}
+function adjustSan(id,d){
+  var p=pcById(id);if(!p)return;
+  var cur=num(p.san);if(cur==null)cur=0;
+  p.san=String(Math.max(0,cur+d));save();renderPCList();
+}
+
+/* ---------- セッション記録 ---------- */
+var ssEditingId=null;
+function refreshPCSelects(){
+  [["s-pc","（未選択）"],["g-pc","（選択してください）"],["q-g-pc","すべての探索者"]].forEach(function(pair){
+    var sel=$(pair[0]);if(!sel)return;
+    var cur=sel.value;
+    sel.innerHTML='<option value="">'+pair[1]+'</option>'+state.investigators.map(function(p){
+      return '<option value="'+p.id+'">'+esc(p.name)+'</option>';
+    }).join("");
+    sel.value=state.investigators.some(function(p){return p.id===cur;})?cur:"";
+  });
+}
+function startSSEdit(id){
+  var s=state.sessions.find(function(x){return x.id===id;});if(!s)return;
+  ssEditingId=id;
+  $("s-title").value=s.title;$("s-date").value=s.date;$("s-kp").value=s.kp;
+  $("s-members").value=s.members;$("s-pc").value=s.pcId;$("s-ending").value=s.ending;
+  $("s-san").value=s.sanDelta;$("s-rating").value=s.rating;$("s-skills").value=s.skills;
+  $("s-items").value=s.items;$("s-story").value=s.story;$("s-next").value=s.nextMemo;
+  $("s-cancelEdit").style.display="";
+  document.querySelector('nav.tabs button[data-tab="sessions"]').click();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("s-cancelEdit").addEventListener("click",function(){ssEditingId=null;$("ssForm").reset();$("s-cancelEdit").style.display="none";});
+$("ssForm").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var pcId=$("s-pc").value;
+  var pc=pcId?pcById(pcId):null;
+  var rec=cleanSS({id:ssEditingId||uid(),createdAt:Date.now(),
+    title:$("s-title").value.trim(),date:$("s-date").value,kp:$("s-kp").value.trim(),
+    members:$("s-members").value.trim(),pcId:pcId,pcName:pc?pc.name:"",
+    ending:$("s-ending").value.trim(),sanDelta:$("s-san").value.trim(),rating:$("s-rating").value,
+    skills:$("s-skills").value.trim(),items:$("s-items").value.trim(),
+    story:$("s-story").value.trim(),nextMemo:$("s-next").value.trim()});
+  if(!rec.title){alert("シナリオ名を入力してください。");return;}
+  if(ssEditingId){
+    var old=state.sessions.find(function(x){return x.id===ssEditingId;});
+    rec.createdAt=old?old.createdAt:rec.createdAt;
+    state.sessions=state.sessions.map(function(s){return s.id===ssEditingId?rec:s;});
+  }else{state.sessions.unshift(rec);}
+  ssEditingId=null;$("ssForm").reset();$("s-cancelEdit").style.display="none";
+  save();renderAll();
+});
+var ssFilters={text:"",sort:"new"};
+["q-ss-text","q-ss-sort"].forEach(function(id){
+  $(id).addEventListener("input",function(){
+    ssFilters={text:$("q-ss-text").value.trim(),sort:$("q-ss-sort").value};
+    renderSSList();
+  });
+});
+function renderSSList(){
+  var list=$("ssList");
+  var items=state.sessions.filter(function(s){
+    if(!ssFilters.text)return true;
+    var hay=(s.title+" "+s.kp+" "+s.members+" "+s.pcName).toLowerCase();
+    return hay.indexOf(ssFilters.text.toLowerCase())>=0;
+  });
+  if(ssFilters.sort==="date")items.sort(function(a,b){return (b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:(b.createdAt-a.createdAt);});
+  else if(ssFilters.sort==="rating")items.sort(function(a,b){return (+b.rating)-(+a.rating)||(b.createdAt-a.createdAt);});
+  else items.sort(function(a,b){return b.createdAt-a.createdAt;});
+  $("ssCountLabel").textContent="（全"+state.sessions.length+"件中 "+items.length+"件を表示）";
+  if(!state.sessions.length){list.innerHTML='<p class="empty">まだセッションが記録されていません。上のフォームから記録するか、「サンプルデータを入れる」で使用感を試せます。</p>';return;}
+  if(!items.length){list.innerHTML='<p class="empty">条件に合うセッションがありません。絞り込み条件を変えてみてください。</p>';return;}
+  list.innerHTML=items.map(function(s){
+    return '<div class="card"><div class="row"><strong class="grow">'+esc(s.title||"（無題）")+'</strong>'
+      +(+s.rating?'<span class="star">'+stars(+s.rating)+'</span>':"")
+      +(s.ending?'<span class="chip">'+esc(s.ending)+'</span>':"")+'</div>'
+      +'<div class="meta">'+[s.date?esc(s.date):"",s.kp?"KP: "+esc(s.kp):"",s.members?"同卓: "+esc(s.members):"",s.pcName?"探索者: "+esc(s.pcName):""].filter(Boolean).join("｜")+'</div>'
+      +((s.sanDelta||s.skills||s.items)?'<div class="meta">'+[s.sanDelta?"SAN増減: "+esc(s.sanDelta):"",s.skills?"推奨技能: "+esc(s.skills):"",s.items?"入手: "+esc(s.items):""].filter(Boolean).join("｜")+'</div>':"")
+      +(s.story?'<div style="margin-top:4px">'+esc(s.story)+'</div>':"")
+      +(s.nextMemo?'<div class="meta" style="margin-top:2px">次回メモ：'+esc(s.nextMemo)+'</div>':"")
+      +'<div class="row noprint" style="margin-top:8px"><button type="button" data-ssedit="'+s.id+'">編集</button><button type="button" class="danger" data-ssdel="'+s.id+'">削除</button></div></div>';
+  }).join("");
+  list.querySelectorAll("[data-ssedit]").forEach(function(b){b.addEventListener("click",function(){startSSEdit(b.getAttribute("data-ssedit"));});});
+  list.querySelectorAll("[data-ssdel]").forEach(function(b){b.addEventListener("click",function(){
+    if(confirm("このセッション記録を削除しますか？")){
+      state.sessions=state.sessions.filter(function(s){return s.id!==b.getAttribute("data-ssdel");});
+      save();renderAll();
+    }
+  });});
+}
+
+function renderAll(){refreshPCSelects();renderPCList();renderSSList();}
+
+
+
+/* ---------- ツールバー ---------- */
+$("printBtn").addEventListener("click",function(){window.print();});
+$("wipeBtn").addEventListener("click",function(){
+  if(confirm("全データを削除します。元に戻せません。よろしいですか？")){
+    state={investigators:[],sessions:[],growth:[]};
+    pcEditingId=null;ssEditingId=null;save();renderAll();
+  }
+});
+$("sampleBtn").addEventListener("click",function(){
+  if((state.investigators.length||state.sessions.length||state.growth.length)&&!confirm("サンプルデータを追加しますか？（既存データに追記されます）"))return;
+  loadSample();save();renderAll();
+});
+function loadSample(){
+  var now=Date.now();
+  var pc1=cleanPC({id:uid()+"pc1",createdAt:now,name:"佐藤健一",player:"けん",job:"私立探偵",age:"34",gender:"男",origin:"東京／現代",edition:"7版",status:"active",
+    str:"60",con:"50",pow:"55",dex:"65",app:"50",siz:"55",int:"70",edu:"75",
+    san:"50",hp:"10",hpMax:"10",mp:"11",mpMax:"11",luck:"55",db:"+0",build:"0",mythos:"5",
+    skills:[{name:"目星",value:"70"},{name:"聞き耳",value:"65"},{name:"図書館",value:"60"},{name:"説得",value:"55"},{name:"心理学",value:"50"},{name:"回避",value:"58"},{name:"射撃（拳銃）",value:"45"},{name:"追跡",value:"45"},{name:"応急手当",value:"40"}],
+    memo:"元刑事。港町の事件以来、高い場所と灯台の明かりが少し苦手。"});
+  state.investigators.push(pc1);
+  var ss=[
+    {title:"霧の港町と消えた灯台守",date:"2026-11-15",kp:"たかし",members:"みく、けん",pcId:pc1.id,pcName:pc1.name,ending:"全生還",sanDelta:"-3",skills:"目星・聞き耳・図書館",items:"銀の鍵、古い航海日誌",story:"灯台守の失踪を追う王道の探索シナリオ。灯台地下での対峙は全員が息を呑んだ。",rating:"5",nextMemo:"続編があるらしい。同じ探索者で参加したい。"},
+    {title:"白亜の洋館と時計塔",date:"2026-10-26",kp:"みく",members:"たかし、けん",pcId:pc1.id,pcName:pc1.name,ending:"全生還",sanDelta:"-2",skills:"登攀・機械修理・歴史",items:"真鍮の懐中時計",story:"時計塔の仕掛けを解くギミック中心のシナリオ。佐藤の登攀が活躍した。",rating:"4",nextMemo:""}
+  ];
+  ss.forEach(function(r,i){r.id=uid()+"ss"+i;r.createdAt=now-i*1000;state.sessions.push(cleanSS(r));});
+}
+load();renderAll();
+})();
+</script>
+</body>
+</html>
