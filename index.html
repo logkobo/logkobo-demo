@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ろぐ工房 ライブデモ｜TRPG記録・管理ツールをブラウザで体験</title>
+<meta name="description" content="BOOTHショップ「ろぐ工房」の無料ツールを、ダウンロードなしでブラウザから直接触れるライブデモ。CoC探索者台帳、セッション記録、シナリオ通過記録、セッション準備チェックリストの4本。">
+<style>
+  :root{
+    --green:#0F2A21; --gold:#C6A15B; --paper:#F7F3E9; --ink:#22302a;
+    --card:#fffdf7; --line:#ddd3ba;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;line-height:1.7}
+  header{background:var(--green);color:var(--paper);padding:44px 20px 36px;text-align:center;
+    border-bottom:4px double var(--gold)}
+  header .shop{letter-spacing:.35em;font-size:12px;color:var(--gold);margin:0 0 8px}
+  header h1{margin:0;font-size:30px;font-weight:800;letter-spacing:.06em}
+  header h1 .gold{color:var(--gold)}
+  header p{margin:12px auto 0;max-width:640px;font-size:14.5px;opacity:.92}
+  main{max-width:880px;margin:0 auto;padding:28px 18px 10px}
+  .notice{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);
+    border-radius:8px;padding:14px 18px;font-size:13.5px;margin-bottom:26px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:680px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;
+    display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(15,42,33,.06)}
+  .card .badge{align-self:flex-start;background:var(--green);color:var(--gold);font-size:11px;font-weight:700;
+    letter-spacing:.12em;border-radius:999px;padding:2px 12px;margin-bottom:10px}
+  .card h2{margin:0 0 8px;font-size:18.5px;line-height:1.45;color:var(--green)}
+  .card p{margin:0 0 14px;font-size:13.5px;flex:1}
+  .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .btn{display:inline-block;text-decoration:none;font-size:13.5px;font-weight:700;border-radius:999px;padding:8px 18px}
+  .btn-demo{background:var(--green);color:var(--paper)}
+  .btn-demo:hover{opacity:.88}
+  .btn-booth{background:transparent;color:var(--green);border:1.5px solid var(--gold)}
+  .btn-booth:hover{background:rgba(198,161,91,.12)}
+  .price{font-size:12.5px;color:#6b6250;margin-top:10px}
+  footer{margin-top:36px;background:var(--green);color:var(--paper);padding:26px 20px;text-align:center;
+    border-top:4px double var(--gold);font-size:13px}
+  footer a{color:var(--gold);font-weight:700}
+  footer .small{opacity:.75;font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <p class="shop">ろ ぐ 工 房</p>
+  <h1>TRPG記録・管理ツール <span class="gold">ライブデモ</span></h1>
+  <p>ダウンロードしなくても、ブラウザでそのまま触れます。<br>
+  BOOTHで販売中のツールの無料版を、買う前に確かめられるデモ置き場です。</p>
+</header>
+<main>
+  <div class="notice">
+    <strong>デモについて：</strong>各デモはBOOTHの無料版と中身が同じものです。入力したデータは<strong>このブラウザにだけ</strong>保存されます（サーバーには送られません）。気に入ったら、BOOTHで本編版／ダウンロード版をどうぞ。
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <span class="badge">看板デモ ・ CoC専用</span>
+      <h2>CoC探索者台帳 無料ミニ版</h2>
+      <p>クトゥルフ神話TRPG専用。探索者1人の技能・SAN・HP・MPとセッション記録を管理できます。最大正気度の自動計算、SAN±1ボタン、サンプルデータ入り。</p>
+      <div class="btns">
+        <a class="btn btn-demo" href="./coc/">▶ デモを開く</a>
+        <a class="btn btn-booth" href="https://booth.pm/ja/items/9270120" target="_blank" rel="noopener">BOOTHで本編版を見る</a>
+        <a class="btn btn-booth" href="https://booth.pm/ja/items/9270202" target="_blank" rel="noopener">無料版をダウンロード</a>
+      </div>
+      <p class="price">本編版 ¥800（探索者無制限＋成長履歴シート＋JSON/CSV対応）</p>
+    </section>
+
+    <section class="card">
+      <span class="badge">セッション記録</span>
+      <h2>TRPGセッション記録シート 無料ミニ版</h2>
+      <p>セッション記録シートだけを使える体験版。日時・シナリオ・GM・あらすじ・名場面・★評価を残せます。サンプルデータ入りですぐに使用感を試せます。</p>
+      <div class="btns">
+        <a class="btn btn-demo" href="./session/">▶ デモを開く</a>
+        <a class="btn btn-booth" href="https://booth.pm/ja/items/9261722" target="_blank" rel="noopener">BOOTHで本編版を見る</a>
+        <a class="btn btn-booth" href="https://booth.pm/ja/items/9261741" target="_blank" rel="noopener">無料版をダウンロード</a>
+      </div>
+      <p class="price">本編版 ¥980（キャンペーン管理・成長記録つき3点セット）</p>
+    </section>
+
+    <section class="card">
+      <span class="badge">シナリオ台帳</span>
+      <h2>TRPGシナリオ通過記録＆ライブラリシート 無料お試し版</h2>
+      <p>遊んだシナリオの通過記録と「遊びたいリスト」をシナリオ単位で管理（登録10件まで）。ネタバレ感想の伏せ表示と、公開用一覧の自動作成つき。</p>
+      <div class="btns">
+        <a class="btn btn-demo" href="./library/">▶ デモを開く</a>
+        <a class="btn btn-booth" href="https://ai-kobo-shop.booth.pm/items/9262575" target="_blank" rel="noopener">BOOTHで本編版を見る</a>
+        <a class="btn btn-booth" href="https://booth.pm/ja/items/9262596" target="_blank" rel="noopener">無料版をダウンロード</a>
+      </div>
+      <p class="price">本編版 ¥500（登録無制限＋JSON/CSV対応）</p>
+    </section>
+
+    <section class="card">
+      <span class="badge">GM・KPの前日準備</span>
+      <h2>TRPGセッション準備チェックリスト</h2>
+      <p>セッション前日の準備19項目（5グループ）を1枚で。項目の追加・編集・削除、進捗％表示、印刷／PDF出力に対応した無料単体ツールです。</p>
+      <div class="btns">
+        <a class="btn btn-demo" href="./checklist/">▶ デモを開く</a>
+        <a class="btn btn-booth" href="https://booth.pm/ja/items/9270080" target="_blank" rel="noopener">BOOTHでダウンロード</a>
+      </div>
+      <p class="price">無料単体（ダウンロード版もBOOTHで配布中）</p>
+    </section>
+  </div>
+</main>
+<footer>
+  <div>販売元：<a href="https://ai-kobo-shop.booth.pm/" target="_blank" rel="noopener">BOOTHショップ「ろぐ工房」</a> ｜ 新作・更新情報は <a href="https://x.com/logkobo_trpg" target="_blank" rel="noopener">X（@logkobo_trpg）</a></div>
+  <div class="small">管理をはじめとした一部工程にAIを使用しています。各ツールはクトゥルフ神話TRPG等の公式ツールではありません。</div>
+</footer>
+</body>
+</html>
